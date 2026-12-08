@@ -19,7 +19,7 @@ public class Validator {
         try{
             int num = Integer.parseInt(str.trim());
             return true;
-        }catch (NumberFormatException e) {
+        }catch (NumberFormatException _) {
             return false;
         }
     }
@@ -36,7 +36,7 @@ public class Validator {
         try{
             int num=Integer.parseInt(numStr.trim());
             return isPositiveInteger(num);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             return false;
         }
     }
@@ -52,7 +52,7 @@ public class Validator {
         try { //here .trim() is used because unlike .parseDouble(), .parseInt() does not ignore leading and trailing whitespaces
             int age = Integer.parseInt(ageStr.trim()); //returns 'number format exception' if the string is not a valid integer
             return isValidAge(age);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             return false;
         }
     }
@@ -69,7 +69,7 @@ public class Validator {
         try {
             double doub = Double.parseDouble(doubStr); //returns 'number format exception' if the string is not a valid double
             return isNonNegativeDouble(doub);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             return false;
         }
     }
@@ -86,7 +86,7 @@ public class Validator {
         try {
             double doub = Double.parseDouble(doubStr); 
             return isPositiveDouble(doub);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             return false;
         }
     }
