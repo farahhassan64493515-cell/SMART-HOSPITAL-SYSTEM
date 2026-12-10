@@ -1,5 +1,9 @@
 package model;
 
 public enum Role {
-    ADMIN, RECEPTIONIST, DOCTOR, PHARMACIST, ACCOUNTANT
+    ADMIN, 
+    RECEPTIONIST, 
+    DOCTOR, 
+    PHARMACIST, 
+    ACCOUNTANT
 }

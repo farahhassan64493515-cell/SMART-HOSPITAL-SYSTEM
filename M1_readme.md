@@ -7,7 +7,8 @@ this documentation contains the information needed about the following:
 - `Validator` class (all static methods)
 - `exception` package
 
---> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces you need to implement when creating your model classes**
+--> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces/classes you need to implement when creating your model classes**  
+*(sections 3 and 4 in the FileRepository class documentation)*
 
 ---
 ---
@@ -89,6 +90,7 @@ this documentation contains the information needed about the following:
 Any model class stored in `FileRepository` **must**:
 1. Implement `Identifiable<ID>` (`model.Identifiable`) and return a non-null unique key from `getId()`.
 2. Implement `java.io.Serializable`.
+- since `User` already implements these interfaces, the model classes (`Doctor, Patient, Admin, Receptionist, Accountant`) should just have `extends User` (like the `Admin` class)
 3. Define:
  ```java
    private static final long serialVersionUID = 1L;
@@ -96,32 +98,6 @@ Any model class stored in `FileRepository` **must**:
    so adding helper methods later does not invalidate existing `.dat` files.
 4. Only contain `Serializable` fields (standard types like `String`, `primitives/wrappers`, `LocalDate`, `LocalTime`, `Enum`, `ArrayList`, and `Map` already implement `Serializable`).
 
-```java
-package model;
-
-import java.io.Serializable;
-
-public class Patient implements Identifiable<String>, Serializable {
-    private static final long serialVersionUID = 1L;
-
-    private String id;
-    private String fullName;
-    private String phone;
-
-    public Patient(String id, String fullName, String phone) {
-        this.id = id;
-        this.fullName = fullName;
-        this.phone = phone;
-    }
-
-    @Override
-    public String getId() {
-        return id;
-    }
-
-    // Getters and setters...
-}
-```
 
 ### Step 2: Inject `Repository<T, ID>` into Services
 Depend on the `Repository<T, ID>` interface in your service constructors rather than instantiating `FileRepository` inside services:

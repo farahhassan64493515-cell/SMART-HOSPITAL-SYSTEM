@@ -1,5 +1,10 @@
 package model;
 
 public enum AppointmentStatus {
-    SCHEDULED, COMPLETED, CANCELLED
+    BOOKED, 
+    CHECKED_IN,
+    IN_PROGRESS,
+    COMPLETED,
+    CANCELLED,
+    NO_SHOW
 }

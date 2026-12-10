@@ -1,7 +1,6 @@
 package utility;
 
 import java.time.LocalTime;
-
 import model.Role;
 
 public class Validator {

@@ -1,5 +1,7 @@
 package model;
 
 public enum PaymentStatus {
-    UNPAID, PAID, PARTIAL
+    UNPAID, 
+    PAID, 
+    PARTIALLY_PAID
 }
