@@ -96,6 +96,7 @@ Any model class stored in `FileRepository` **must**:
    private static final long serialVersionUID = 1L;
    ``` 
    so adding helper methods later does not invalidate existing `.dat` files.
+- this line/field is needed because we use serialization to store the objects' data in the files, and this is a Java Serialization requirement
 4. Only contain `Serializable` fields (standard types like `String`, `primitives/wrappers`, `LocalDate`, `LocalTime`, `Enum`, `ArrayList`, and `Map` already implement `Serializable`).
 
 
