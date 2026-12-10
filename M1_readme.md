@@ -33,6 +33,30 @@
 ---
 ---
 
+# `FileRepository<T, ID>` Documentation
+
+**Package:** `repository`  
+**Implements:** `Repository<T, ID>`  
+**Generic Bounds:** `<T extends Identifiable<ID> & Serializable, ID>`
+
+## Overview
+`FileRepository` is a generic, file-backed persistence class that stores domain entities in a `.dat` binary file using Java Serialization. It maintains an in-memory `LinkedHashMap<ID, T>` for $O(1)$ lookups while preserving insertion order, and automatically persists changes to disk using atomic temporary-file replacement (`*.tmp`) so existing data is never corrupted if an error occurs mid-write.
+
+---
+
+## Requirements for Domain Models
+Before storing any model class (e.g., `Doctor`, `Patient`, `Appointment`, `Medication`, `Invoice`) in `FileRepository`, the model **must**:
+
+1. **Implement `Identifiable<ID>`** (`model.Identifiable`) and provide `public ID getId()`.
+2. **Implement `Serializable`** (`java.io.Serializable`).
+3. **Define `serialVersionUID`** so future edits to model methods do not break existing `.dat` files:
+   ```java
+   private static final long serialVersionUID = 1L;
+
+---
+---
+---
+
 # `Validator` Utility Class Reference
 
 **Package:** `utility`  

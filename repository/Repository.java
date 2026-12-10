@@ -11,5 +11,5 @@ public interface Repository<T, ID> {
     T findById(ID id);
     List<T> findAll();
     boolean deleteById(ID id);
-    boolean searchById(ID id);
+    boolean existsById(ID id);
 }
