@@ -6,9 +6,12 @@ this documentation contains the information needed about the following:
 - `FileRepository` concrete class
 - `Validator` class (all static methods)
 - `exception` package
+- `IdGenerator` class (all static methods)
 
 --> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces/classes you need to implement when creating your model classes**  
 *(sections 3 and 4 in the FileRepository class documentation)*
+
+--> also check how the IdGenerator is used to avoid duplicate IDs.
 
 ---
 ---
@@ -205,6 +208,89 @@ PatientService patientService = new PatientService(patientRepo);
 ## Usage Notes for the Team
 * **Do not instantiate:** `Validator` has a `private` constructor—call methods directly via `Validator.methodName(...)`.
 * **GUI vs. Service Layer:** Use `Validator` methods in GUI event handlers for quick form checks, or inside service methods before throwing `ValidationException` when business rules are violated.
+
+---
+---
+---
+
+# `IdGenerator` — Sequential ID Utility
+
+**Package:** `utility`  
+**Class Signature:** `public class IdGenerator` (non-instantiable static utility class)
+
+`IdGenerator` generates consistent, collision-free string identifiers in the format `<PREFIX>-<NUMBER>` (e.g., `P-101`, `D-102`, `INV-103`) by scanning existing records rather than relying on an in-memory counter that resets when the application restarts.
+
+---
+
+## 1. How It Works
+
+* **Baseline Numbering (`101`):** Scans all existing IDs for the highest numeric suffix after the last `'-'` (starting from a baseline of `100`) and returns `<PREFIX>-<MAX + 1>`. If no records exist yet, the first generated ID is `<PREFIX>-101`.
+* **Restart-Safe Persistence:** Because it inspects existing records loaded from `FileRepository`, restarting the application never resets the sequence or overwrites previously saved entities.
+* **Input Normalization & Null Safety:** Trims and uppercases `prefix` automatically (throws `IllegalArgumentException` if `prefix` is null or blank), safely ignores `null` lists/elements, and skips any malformed non-numeric ID suffixes without crashing.
+
+---
+
+## 2. Method Reference
+
+| Method | Signature | Behavior & Edge Cases |
+| :--- | :--- | :--- |
+| **Generate from Entities (Recommended)** | `public static <T extends Identifiable<String>> String generateNextIDFromEntities(String prefix, List<T> entities)` | Extracts `entity.getId()` from every non-null entity in `entities` (such as `repository.findAll()`) and delegates to `generateNextID`. |
+| **Generate from ID Strings** | `public static String generateNextID(String prefix, List<String> existingIds)` | Scans `existingIds` for numeric suffixes after `'-'`, finds the maximum (`>= 100`), and returns `prefix.trim().toUpperCase() + "-" + (max + 1)`. |
+
+---
+
+## 3. How to Use `IdGenerator` in Services
+
+### Option A: Directly from `repository.findAll()` (Recommended)
+Since every domain model implements `Identifiable<String>`, pass `repository.findAll()` straight into `generateNextIDFromEntities`:
+
+```java
+package service;
+
+import model.Patient;
+import repository.Repository;
+import utility.IdGenerator;
+
+public class PatientService {
+    private final Repository<Patient, String> patientRepo;
+
+    public PatientService(Repository<Patient, String> patientRepo) {
+        this.patientRepo = patientRepo;
+    }
+
+    public Patient registerPatient(String name, String phone) {
+        // Automatically generates "P-101", "P-102", etc.
+        String newId = IdGenerator.generateNextIDFromEntities("P", patientRepo.findAll());
+
+        Patient patient = new Patient(newId, name, phone);
+        patientRepo.save(patient);
+        return patient;
+    }
+}
+```
+
+### Option B: From a `List<String>` of Existing IDs
+If you already have a list of ID strings:
+
+```java
+List<String> existingIds = List.of("D-101", "D-102", "D-105");
+String nextDoctorId = IdGenerator.generateNextID("D", existingIds); // Returns "D-106"
+```
+
+---
+
+## 4. Standard Entity Prefixes
+
+Use consistent prefixes across all services and `.dat` files:
+
+| Entity | Prefix | Example Output |
+| :--- | :--- | :--- |
+| **User / Admin** | `"U"` | `U-101` |
+| **Doctor** | `"D"` | `D-101` |
+| **Patient** | `"P"` | `P-101` |
+| **Appointment** | `"A"` | `A-101` |
+| **Medication** | `"M"` | `M-101` |
+| **Invoice** | `"INV"` | `INV-101` |
 
 ---
 ---
