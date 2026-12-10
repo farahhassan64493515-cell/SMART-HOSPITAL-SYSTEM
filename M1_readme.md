@@ -1,3 +1,18 @@
+---Notes for Team---
+
+this documentation contains the information needed about the following:
+- `Identifiable` interface
+- `Repository` interface
+- `FileRepository` concrete class
+- `Validator` class (all static methods)
+- `exception` package
+
+--> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces you need to implement when creating your model classes**
+
+---
+---
+---
+
 ## `Identifiable<ID>` Interface Reference
 
 **Package:** `model`  
@@ -33,25 +48,144 @@
 ---
 ---
 
-# `FileRepository<T, ID>` Documentation
+# `FileRepository<T, ID>` — Persistence Guide
 
 **Package:** `repository`  
 **Implements:** `Repository<T, ID>`  
-**Generic Bounds:** `<T extends Identifiable<ID> & Serializable, ID>`
+**Class Signature:** `public class FileRepository<T extends Identifiable<ID> & Serializable, ID> implements Repository<T, ID>`
 
-## Overview
-`FileRepository` is a generic, file-backed persistence class that stores domain entities in a `.dat` binary file using Java Serialization. It maintains an in-memory `LinkedHashMap<ID, T>` for $O(1)$ lookups while preserving insertion order, and automatically persists changes to disk using atomic temporary-file replacement (`*.tmp`) so existing data is never corrupted if an error occurs mid-write.
+`FileRepository` is a generic, binary-file persistence engine for storing and retrieving domain entities in `.dat` files using Java Serialization. Every change made through `save(...)` or `deleteById(...)` is automatically persisted to disk, while reads are served from an in-memory `LinkedHashMap<ID, T>` for $O(1)$ lookups in insertion order.
 
 ---
 
-## Requirements for Domain Models
-Before storing any model class (e.g., `Doctor`, `Patient`, `Appointment`, `Medication`, `Invoice`) in `FileRepository`, the model **must**:
+## 1. Internal Architecture & Mechanics
 
-1. **Implement `Identifiable<ID>`** (`model.Identifiable`) and provide `public ID getId()`.
-2. **Implement `Serializable`** (`java.io.Serializable`).
-3. **Define `serialVersionUID`** so future edits to model methods do not break existing `.dat` files:
-   ```java
+* **In-Memory Cache (`LinkedHashMap<ID, T>`):** Loads all records into memory once on startup so `findById`, `findAll`, and `existsById` run in memory without repeated disk reads, while preserving insertion order for GUI tables.
+* **Automatic Startup Recovery (`loadFromFile`):** On construction, if the `.dat` file does not exist or is `0` bytes, `FileRepository` starts cleanly with an empty map. Otherwise, it deserializes the saved `Map<ID, T>` via `ObjectInputStream`.
+* **Crash-Safe Atomic Writes (`saveToFile`):**
+  1. Automatically creates missing parent directories (e.g., `data/`) via `mkdirs()`.
+  2. Serializes the map to a temporary file (`<filePath>.tmp`) via `ObjectOutputStream`.
+  3. Closes the output stream before replacing the target file via `Files.move(..., StandardCopyOption.REPLACE_EXISTING)`—preventing Windows file-lock errors and protecting existing data from corruption if a crash occurs mid-write.
+* **Exception Translation:** Wraps low-level `IOException` and `ClassNotFoundException` errors in the unchecked `DataPersistenceException` so service methods do not need `throws IOException` declarations.
+
+---
+
+## 2. Method Reference
+
+| Method / Constructor | Signature | Behavior & Edge Cases |
+| :--- | :--- | :--- |
+| **Constructor** | `public FileRepository(String path)` | Validates `path` using `Validator.isEmpty(path)` (throws `IllegalArgumentException` if null/blank), initializes the `LinkedHashMap`, and loads existing records from `path`. |
+| **Save (Upsert)** | `public void save(T entity)` | Inserts a new entity or overwrites an existing entity with the same `entity.getId()`, then saves to disk. Throws `IllegalArgumentException` if `entity` or `entity.getId()` is `null`. |
+| **Find by ID** | `public T findById(ID id)` | Returns the matching entity if found, or `null` if `id` is `null` or does not exist. |
+| **Find All** | `public List<T> findAll()` | Returns a defensive `new ArrayList<>(data.values())` copy of all stored entities in insertion order (empty list if none exist, never `null`). |
+| **Delete by ID** | `public boolean deleteById(ID id)` | Removes the entity if `id` exists, persists the updated map to disk, and returns `true`; returns `false` without touching the disk if `id` is `null` or not found. |
+| **Exists by ID** | `public boolean existsById(ID id)` | Returns `true` if `id` is non-null and present in storage; `false` otherwise. |
+
+---
+
+## 3. How to Use `FileRepository`
+
+### Step 1: Prepare Domain Models
+Any model class stored in `FileRepository` **must**:
+1. Implement `Identifiable<ID>` (`model.Identifiable`) and return a non-null unique key from `getId()`.
+2. Implement `java.io.Serializable`.
+3. Define:
+ ```java
    private static final long serialVersionUID = 1L;
+   ``` 
+   so adding helper methods later does not invalidate existing `.dat` files.
+4. Only contain `Serializable` fields (standard types like `String`, `primitives/wrappers`, `LocalDate`, `LocalTime`, `Enum`, `ArrayList`, and `Map` already implement `Serializable`).
+
+```java
+package model;
+
+import java.io.Serializable;
+
+public class Patient implements Identifiable<String>, Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private String id;
+    private String fullName;
+    private String phone;
+
+    public Patient(String id, String fullName, String phone) {
+        this.id = id;
+        this.fullName = fullName;
+        this.phone = phone;
+    }
+
+    @Override
+    public String getId() {
+        return id;
+    }
+
+    // Getters and setters...
+}
+```
+
+### Step 2: Inject `Repository<T, ID>` into Services
+Depend on the `Repository<T, ID>` interface in your service constructors rather than instantiating `FileRepository` inside services:
+
+```java
+package service;
+
+import exception.EntityNotFoundException;
+import model.Patient;
+import repository.Repository;
+import java.util.List;
+
+public class PatientService {
+    private final Repository<Patient, String> patientRepo;
+
+    public PatientService(Repository<Patient, String> patientRepo) {
+        this.patientRepo = patientRepo;
+    }
+
+    public void addPatient(Patient patient) {
+        if (patientRepo.existsById(patient.getId())) {
+            throw new IllegalArgumentException("Duplicate patient ID: " + patient.getId());
+        }
+        patientRepo.save(patient);
+    }
+
+    public Patient getPatient(String id) {
+        Patient patient = patientRepo.findById(id);
+        if (patient == null) {
+            throw new EntityNotFoundException("Patient not found: " + id);
+        }
+        return patient;
+    }
+
+    public List<Patient> getAllPatients() {
+        return patientRepo.findAll();
+    }
+
+    public void deletePatient(String id) {
+        if (!patientRepo.deleteById(id)) {
+            throw new EntityNotFoundException("Cannot delete; patient not found: " + id);
+        }
+    }
+}
+```
+
+### Step 3: Instantiate Once at Application Startup
+Create **one shared `FileRepository` instance per `.dat` file** in your application entry point (`Main`) and pass it to all services that need it:
+
+```java
+Repository<Doctor, String> doctorRepo = new FileRepository<>("data/doctors.dat");
+Repository<Patient, String> patientRepo = new FileRepository<>("data/patients.dat");
+Repository<Appointment, String> appointmentRepo = new FileRepository<>("data/appointments.dat");
+
+PatientService patientService = new PatientService(patientRepo);
+```
+
+---
+
+## 4. Team Rules & Pitfalls to Avoid
+
+* **One instance per `.dat` file:** Never create two separate `new FileRepository<>("data/patients.dat")` instances in different classes. Each instance holds its own in-memory `LinkedHashMap`, so saving through one would overwrite changes made by the other.
+* **Do not edit `.dat` files manually:** `.dat` files store binary serialized objects; inspect or reset test data by deleting the `.dat` file or querying through `findAll()`.
+* **GUI error handling:** Catch `DataPersistenceException` at the UI boundary to show an error dialog if disk permissions or storage failures occur.
 
 ---
 ---
