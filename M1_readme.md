@@ -7,6 +7,7 @@ this documentation contains the information needed about the following:
 - `Validator` class (all static methods)
 - `exception` package
 - `IdGenerator` class (all static methods)
+- `PasswordHasher` class (all static methods)
 
 --> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces/classes you need to implement when creating your model classes**  
 *(sections 3 and 4 in the FileRepository class documentation)*
@@ -329,5 +330,65 @@ java.lang.RuntimeException
 ---
 ---
 
+# `PasswordHasher` — Password Hashing & Verification Utility
 
+**Package:** `utility`  
+**Class Signature:** `public class PasswordHasher` (non-instantiable static utility class)
+
+`PasswordHasher` provides one-way cryptographic password hashing using **SHA-256** and plain-text-to-hash verification so raw user passwords are never stored in memory or serialized into `.dat` files.
+
+---
+
+## 1. How It Works
+
+* **One-Way SHA-256 Digest:** Encodes the raw password as UTF-8 bytes, computes a 256-bit SHA-256 digest via `java.security.MessageDigest`, and formats the output as a lowercase 64-character hexadecimal string using `java.util.HexFormat`.
+* **Deterministic Verification:** Re-hashes the candidate password during login and compares it against the stored hex digest without ever decrypting or storing plain-text credentials.
+* **Strict Input Validation:** Validates that inputs are neither `null` nor blank via `Validator.isEmpty(...)`, throwing `ValidationException` before performing any cryptographic operation.
+
+---
+
+## 2. Method Reference
+
+| Method | Signature | Description & Exceptions |
+| :--- | :--- | :--- |
+| **Hash Password** | `public static String hash(String rawPass)` | Computes and returns the 64-character SHA-256 hex digest of `rawPass`. Throws `ValidationException` if `rawPass` is `null` or blank. |
+| **Verify Password** | `public static boolean verify(String rawPass, String hashedPass)` | Hashes `rawPass` and returns `true` if it matches `hashedPass`, or `false` otherwise. Throws `ValidationException` if either `rawPass` or `hashedPass` is `null` or blank. |
+
+---
+
+## 3. Usage Examples
+
+### Hashing a Password Before Saving a `User`
+Validate password strength rules (e.g., `Validator.isValidPassword(...)`) in the service layer first, then pass the hashed result into the `User` / `Admin` constructor:
+
+```java
+import exception.ValidationException;
+import model.Admin;
+import utility.PasswordHasher;
+import utility.Validator;
+
+if (!Validator.isValidPassword(rawPassword)) {
+    throw new ValidationException("Password must be at least 8 characters with no spaces.");
+}
+
+String hashedPassword = PasswordHasher.hash(rawPassword);
+Admin admin = new Admin("U-101", "System Admin", "admin", hashedPassword);
+userRepository.save(admin);
+```
+
+### Verifying a Password During Login (`AuthService`)
+Compare the user's login input against the stored hash returned by `user.getPassword()`:
+
+```java
+import utility.PasswordHasher;
+
+boolean isMatch = PasswordHasher.verify(enteredPassword, user.getPassword());
+if (!isMatch) {
+    throw new UnauthorizedAccessException("Invalid username or password.");
+}
+```
+
+---
+---
+---
 
