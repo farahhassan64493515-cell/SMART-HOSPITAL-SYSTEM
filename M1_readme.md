@@ -287,14 +287,15 @@ Use consistent prefixes across all services and `.dat` files:
 
 | Entity | Prefix | Example Output |
 | :--- | :--- | :--- |
-| **Admin** | `"AD"` | `AD-101` |
-| **Doctor** | `"D"` | `D-101` |
-| **Patient** | `"P"` | `P-101` |
-| **Appointment** | `"AP"` | `AP-101` |
-| **Medication** | `"M"` | `M-101` |
+| **Admin** | `"ADM"` | `ADM-101` |
+| **Doctor** | `"DOC"` | `DOC-101` |
+| **Receptionist** | `"REC"` | `REC-101` |
+| **Pharmacist** | `"PH"` | `PH-101` |
+| **Accountant** | `"ACC"` | `ACC-101` |
+| **Patient** | `"PAT"` | `PAT-101` |
+| **Appointment** | `"APP"` | `APP-101` |
+| **Medication** | `"MED"` | `MED-101` |
 | **Invoice** | `"INV"` | `INV-101` |
-| **Receptionist** | `"R"` | `R-101` |
-| **Pharmacist** | `"P"` | `P-101` |
 
 ---
 ---

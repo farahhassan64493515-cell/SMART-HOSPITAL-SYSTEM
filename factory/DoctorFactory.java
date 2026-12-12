@@ -1,7 +1,7 @@
 package factory;
 
-import model.User;
 import model.Doctor;
+import model.User;
 
 public class DoctorFactory extends UserFactory {
     @Override
@@ -10,6 +10,6 @@ public class DoctorFactory extends UserFactory {
     }
     @Override
     public String getIdPrefix(){
-        return "D";
+        return "DOC";
     }
 }

@@ -10,6 +10,6 @@ public class PharmacistFactory extends UserFactory {
     }
     @Override
     public String getIdPrefix(){
-        return "P";
+        return "PH";
     }
 }
