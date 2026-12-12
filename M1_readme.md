@@ -8,11 +8,12 @@ this documentation contains the information needed about the following:
 - `exception` package
 - `IdGenerator` class (all static methods)
 - `PasswordHasher` class (all static methods)
+- `SessionManager` class (all static methods)
 
 --> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces/classes you need to implement when creating your model classes**  
 *(sections 3 and 4 in the FileRepository class documentation)*
 
---> also check how the IdGenerator is used to avoid duplicate IDs.
+--> also check how the utility classes should be used.
 
 ---
 ---
@@ -392,3 +393,32 @@ if (!isMatch) {
 ---
 ---
 
+### `SessionManager` Documentation
+
+#### 1. Overview & Purpose
+`SessionManager` (`utility` package) is a non-instantiable utility class that maintains the active user session in memory across the Smart Hospital Management System. It decouples authentication state and role-based access control (RBAC) from both the presentation layer (GUI) and business services, eliminating the need to pass the logged-in `User` object through method signatures across layers.
+
+#### 2. Design Decisions & SOLID Alignment
+* **Single Responsibility Principle (SRP):** Focuses exclusively on tracking the currently authenticated `User` and enforcing role permissions, leaving credential verification and password hashing to `AuthService` and `PasswordHasher`.
+* **Fail-Closed Security:** Rejects `null` or deactivated (`active == false`) user accounts during login, and blocks access immediately if a user's account becomes deactivated mid-session or if allowed roles are `null`/empty.
+* **Non-Instantiable Utility Pattern:** Uses a `private` constructor alongside `static` state and methods so a single global session state is shared consistently across all Swing/JavaFX views and services.
+
+---
+
+#### 3. Fields & Methods Reference
+
+| Member | Signature / Type | Visibility & Modifiers | Responsibility & Edge Cases |
+| :--- | :--- | :--- | :--- |
+| **`currentUser`** | `User` | `private static` | Stores the currently logged-in `User` instance, or `null` when no user is signed in. |
+| **`SessionManager()`** | Constructor | `private` | Prevents instantiation of the utility class. |
+| **`getCurrentUser()`** | `User` | `public static` | Returns the active `User` (or `null` if logged out) for GUI headers and audit logging. |
+| **`login(User user)`** | `void` | `public static` | Sets `currentUser` if `user` is non-null and active; otherwise throws `ValidationException`. |
+| **`logout()`** | `void` | `public static` | Clears the active session by resetting `currentUser` to `null`. |
+| **`isLoggedIn()`** | `boolean` | `public static` | Returns `true` if `currentUser != null`, `false` otherwise. |
+| **`hasRole(Role r)`** | `boolean` | `public static` | Safely checks if a user is logged in and their `Role` matches `r` (used for role-based UI visibility). |
+| **`requireRole(Set<Role> roles)`** | `void` | `public static` | Guard method for service operations. Throws `IllegalArgumentException` if `roles` is `null`/empty, and `UnauthorizedAccessException` if unauthenticated, inactive, or lacking a matching role. It enforces role-based authorization across the entire CareFlow application, ensuring that only staff members with the proper permissions can execute sensitive hospital operations.|
+| **`requireRole(Role... allowedRoles)`** | `void` | `public static` | Varargs overload of `requireRole` allowing concise permission guards (e.g., `SessionManager.requireRole(Role.ADMIN, Role.DOCTOR)`). |
+
+---
+---
+---
