@@ -1,5 +1,5 @@
 package service;
 
-public class AuthService {
+public class AuthService { //user authentication
 
 }
