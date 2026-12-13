@@ -72,7 +72,7 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
     }
     
     @Override
-    public void save(T entity){
+    public void save(T entity){ //acts as both save and update
         if(entity==null || entity.getId() == null){
             throw new IllegalArgumentException("Entity and entity ID cannot be null.");
         }

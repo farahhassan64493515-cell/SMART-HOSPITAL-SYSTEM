@@ -9,9 +9,9 @@ this documentation contains the information needed about the following:
 - `IdGenerator` class (all static methods)
 - `PasswordHasher` class (all static methods)
 - `SessionManager` class (all static methods)
+- `Authservice` class
 
---> **most important part is for you guys to read the parts about how to use the FileRepository class, and which interfaces/classes you need to implement when creating your model classes**  
-*(sections 3 and 4 in the FileRepository class documentation)*
+--> There should be **one single** `Repository<User, String>` (persisting to `users.dat`) for all staff users regardless of whether they are an `Admin, Doctor, Pharmacist, Receptionist, or Accountant`.
 
 --> also check how the utility classes should be used.
 
@@ -39,7 +39,7 @@ this documentation contains the information needed about the following:
 
 | Method | What It Does | Behavior & Edge Cases |
 | :--- | :--- | :--- |
-| **`void save(T entity)`** | Inserts a new entity or updates an existing one in storage. | Extracts `entity.getId()`. If that ID does not exist yet, it adds the entity; if the ID already exists, it overwrites the old record with the updated `entity` (upsert). Rejects `null` entities or `null` IDs. |
+| **`void save(T entity)`** | Inserts a new entity or updates an existing one in storage. (acts as both save and update) | Extracts `entity.getId()`. If that ID does not exist yet, it adds the entity; if the ID already exists, it overwrites the old record with the updated `entity` (upsert). Rejects `null` entities or `null` IDs. |
 | **`T findById(ID id)`** | Looks up a single entity by its unique ID. | Returns the matching `T` object if found, or returns `null` if no record has that ID. |
 | **`List<T> findAll()`** | Retrieves every stored entity of type `T`. | Returns a `List<T>` containing all saved records (or an empty list if nothing has been saved yet—never `null`). Returning a copy (such as `new ArrayList<>(data.values())`) prevents callers from accidentally modifying the repository's internal map. |
 | **`boolean deleteById(ID id)`** | Removes the entity with the given ID from storage. | Returns `true` if a matching record was found and removed (and updates the file), or `false` if no record with that ID existed. |
@@ -425,3 +425,102 @@ if (!isMatch) {
 ---
 ---
 ---
+
+# `AuthService` (`service.AuthService`)
+
+Handles staff authentication, session lifecycle, role-based user registration, first-run default administrator seeding, and account management across a single polymorphic `Repository<User, String>`.
+
+---
+
+## Dependencies & Internal State
+
+* **`userRepository` (`Repository<User, String>`):** Single persistent store for all `User` subclasses (`Admin`, `Doctor`, `Pharmacist`, `Receptionist`, `Accountant`). Injected via constructor.
+* **`factories` (`Map<Role, UserFactory>`):** `EnumMap` mapping each `Role` constant to its concrete `UserFactory` (`AdminFactory`, `DoctorFactory`, `PharmacistFactory`, `ReceptionistFactory`, `AccountantFactory`) to instantiate role-specific user objects without coupling `AuthService` to concrete model subclasses.
+
+---
+
+## Constructor
+
+### `AuthService(Repository<User, String> userRepository)`
+Initializes the service with a user repository and registers all `Role` factories in an `EnumMap`.
+
+* **Parameters:**
+  * `userRepository` — Polymorphic repository managing all system `User` entities.
+* **Throws:**
+  * `IllegalArgumentException` — If `userRepository` is `null`.
+
+---
+
+## Public Methods
+
+| Method | Access Guard | Returns | Description |
+| :--- | :--- | :--- | :--- |
+| `login(String username, String password, Role selectedRole)` | Public | `User` | Authenticates credentials against stored password hashes and starts a session. |
+| `logout()` | Public | `void` | Ends the active user session via `SessionManager`. |
+| `registerNewUser(String name, String username, String password, Role role)` | `Role.ADMIN` | `User` | Validates inputs, enforces unique usernames, generates a role-prefixed ID, hashes the password, creates the user via factory, and saves it. |
+| `seedDefaultAdmin()` | System / Startup | `void` | Creates a default `Admin` (`admin` / `admin123`, or `admin0`, `admin1`, etc. on collision) if no `ADMIN` account exists yet. |
+| `changePassword(String userId, String newPassword)` | Self or `Role.ADMIN` | `void` | Validates and hashes a new password for the target account and persists the update. |
+| `setUserActiveStatus(String id, boolean active)` | `Role.ADMIN` | `void` | Activates or deactivates a staff account while preventing self-deactivation. |
+| `getAllUsers()` | `Role.ADMIN` | `List<User>` | Returns all registered staff accounts from `userRepository`. |
+| `getActiveUsersByRole(Role role)` | Any caller | `List<User>` | Returns all active (`activeStatus == true`) users matching the given `Role`. |
+
+---
+
+## Detailed Method Specifications
+
+### `login(String username, String password, Role selectedRole)`
+1. Validates that `username` and `password` are non-empty and `selectedRole` is non-null.
+2. Searches `userRepository.findAll()` for a user matching `selectedRole`, `username`, and `PasswordHasher.verify(password, u.getPassword())`.
+3. Verifies that `u.getActiveStatus()` is `true`, starts the session via `SessionManager.login(u)`, and returns the authenticated `User`.
+* **Throws:**
+  * `ValidationException` — If `username` or `password` is null/empty, `selectedRole` is null, or the matched account is deactivated.
+  * `UnauthorizedAccessException` — If no user matches the entered username, password, and role.
+
+### `logout()`
+* Clears the current session state by calling `SessionManager.logout()`.
+
+### `registerNewUser(String name, String username, String password, Role role)`
+1. Enforces `SessionManager.requireRole(Role.ADMIN)`.
+2. Validates `name` (non-empty), `username` (no whitespace, non-empty), `password` (at least 8 characters, no whitespace), and `role` (non-null).
+3. Checks `userRepository.findAll()` to reject duplicate usernames across all roles.
+4. Hashes `password`, resolves the matching `UserFactory`, generates the next role-prefixed ID via `IdGenerator.generateNextIDFromEntities`, instantiates the `User`, persists via `userRepository.save(u)`, and returns the created `User`.
+* **Throws:**
+  * `UnauthorizedAccessException` — If the current session does not belong to an `ADMIN`.
+  * `ValidationException` — If any field fails validation or `username` already exists.
+
+### `seedDefaultAdmin()`
+1. Scans `userRepository.findAll()` for any existing `Role.ADMIN` user.
+2. If none exists, resolves an available username starting with `"admin"` (incrementing `"admin0"`, `"admin1"`, etc., if `"admin"` is already taken by a non-admin account), generates a prefixed `ADMIN` ID, creates the account with default password `"admin123"`, and saves it to `userRepository`.
+
+### `changePassword(String userId, String newPassword)`
+1. Validates that `userId` and `newPassword` are non-empty and that a session is active (`SessionManager.isLoggedIn()`).
+2. Confirms the logged-in user is either the owner of `userId` or holds `Role.ADMIN`.
+3. Looks up `userId` via `userRepository.findById(userId)`, validates `newPassword` format (`Validator.isValidPassword`), hashes it, updates the entity, and calls `userRepository.save(u)`.
+* **Throws:**
+  * `ValidationException` — If `userId` or `newPassword` is null/empty, no user is logged in, or `newPassword` fails password rules.
+  * `UnauthorizedAccessException` — If the logged-in user is neither the target user nor an `ADMIN`.
+  * `EntityNotFoundException` — If no user exists with `userId`.
+
+### `setUserActiveStatus(String id, boolean active)`
+1. Enforces `SessionManager.requireRole(Role.ADMIN)` and checks that `id` is non-empty.
+2. Blocks deactivating (`active == false`) the currently logged-in `ADMIN` account.
+3. Fetches the user via `userRepository.findById(id)`, updates `activeStatus`, and persists via `userRepository.save(u)`.
+* **Throws:**
+  * `UnauthorizedAccessException` — If the current user is not an `ADMIN`.
+  * `ValidationException` — If `id` is null/empty or the admin attempts to deactivate their own account.
+  * `EntityNotFoundException` — If no user exists with `id`.
+
+### `getAllUsers()`
+* Enforces `SessionManager.requireRole(Role.ADMIN)` and returns `userRepository.findAll()`.
+* **Throws:**
+  * `UnauthorizedAccessException` — If the current user is not an `ADMIN`.
+
+### `getActiveUsersByRole(Role role)`
+* Validates that `role` is non-null and filters `userRepository.findAll()` for accounts where `u.getRole() == role && u.getActiveStatus()`.
+* **Throws:**
+  * `ValidationException` — If `role` is `null`.
+
+---
+---
+---
+

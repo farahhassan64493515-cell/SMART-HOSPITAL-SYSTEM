@@ -14,17 +14,17 @@ public abstract class User implements Identifiable<String>, Serializable {
     private boolean active;
 
     private String username;
-    private String password; //hashed password
+    private String hashedPassword; //hashed password
 
     //constructor
-    protected User(String id, String name, String username, String password, Role role){
+    protected User(String id, String name, String username, String hashedPassword, Role role){
         if (Validator.isEmpty(id)) {
             throw new ValidationException("ID cannot be null or blank.");
         }
         this.id = id.trim();
         setName(name);
         setUsername(username);
-        setPassword(password);
+        setPassword(hashedPassword);
         setRole(role);
         this.active=true;
     }
@@ -44,11 +44,11 @@ public abstract class User implements Identifiable<String>, Serializable {
         this.username=username.trim();
     }
 
-    public final void setPassword(String password){
-        if(Validator.isEmpty(password)){
+    public final void setPassword(String hashedPassword){
+        if(Validator.isEmpty(hashedPassword)){
             throw new ValidationException("Password cannot be null or blank.");
         }
-        this.password=password.trim();
+        this.hashedPassword=hashedPassword.trim();
     }
 
     private final void setRole(Role role){
@@ -64,6 +64,9 @@ public abstract class User implements Identifiable<String>, Serializable {
     public void setInactive(){
         active=false;
     }
+    public void setActiveStatus(boolean active){
+        this.active=active;
+    }
 
     //getters
     public boolean getActiveStatus(){return active;}
@@ -73,5 +76,5 @@ public abstract class User implements Identifiable<String>, Serializable {
     public Role getRole(){return role;}
     public String getRoleStr(){return role.name();}
     public String getUsername(){return username;}
-    public String getPassword(){return password;}
+    public String getPassword(){return hashedPassword;}
 }
