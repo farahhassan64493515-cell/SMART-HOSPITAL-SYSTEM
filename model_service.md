@@ -5,7 +5,8 @@ this documentation contains the information needed about the following:
 - `WorkingHours` class (helper for the Doctor class)
 - `Doctor` class
 - `Department` class
-
+- `DepartmentService` class
+- `DoctorService` class
 
 ---
 ---
@@ -275,6 +276,86 @@ Convenience overload that initializes `description` to an empty string (`""`).
 | `setInactive()` | `void` | Marks the department as inactive (`active = false`). |
 | `setActiveStatus(boolean active)` | `void` | Explicitly sets the department's active status. |
 | `toString()` | `String` | Returns `name` for clean rendering in GUI dropdown menus. |
+
+---
+---
+---
+
+# `DepartmentService` (service.DepartmentService)
+
+Service layer responsible for managing hospital medical departments, enforcing role-based access control (`Role.ADMIN`) on mutating operations, validating department uniqueness, and providing active/all department queries and startup seeding.
+
+---
+
+## Fields
+
+| Field | Type | Modifiers | Description |
+| :--- | :--- | :--- | :--- |
+| `departmentRepository` | `Repository<Department, String>` | `private final` | Persistence repository for `Department` entities. |
+
+---
+
+## Constructor
+
+### `DepartmentService(Repository<Department, String> repo)`
+Constructs a `DepartmentService` backed by the provided repository (Dependency Inversion Principle).
+
+* **Parameters:**
+  * `repo` — Repository implementation for storing and retrieving `Department` objects.
+
+---
+
+## Public Methods
+
+### `createDepartment(String name, String description)`
+Creates and persists a new active `Department` with an auto-generated `"DEPT"` identifier.
+
+* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
+* **Parameters:**
+  * `name` — Department name (trimmed before saving; must be unique, case-insensitive).
+  * `description` — Department scope description (may be empty, cannot be `null`).
+* **Returns:** The newly created `Department`.
+
+### `updateDepartment(String id, String name, String description)`
+Updates the name and description of an existing department.
+
+* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
+* **Parameters:**
+  * `id` — Target department ID.
+  * `name` — Updated department name (trimmed; must not collide with any other department's name).
+  * `description` — Updated department description (cannot be `null`).
+* **Returns:** The updated `Department`.
+
+### `setDepartmentActiveStatus(String id, boolean active)`
+Activates or deactivates an existing department without deleting historical references.
+
+* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
+* **Parameters:**
+  * `id` — Target department ID.
+  * `active` — Desired active status (`true` for active, `false` for inactive).
+* **Returns:** The updated `Department`.
+
+### `getDepartmentById(String id)`
+Retrieves a single department by its unique identifier.
+
+* **Parameters:**
+  * `id` — Target department ID.
+* **Returns:** The matching `Department`.
+
+### `getAllDepartments()`
+Returns a copy of all departments (both active and inactive) in the repository.
+
+* **Returns:** `List<Department>` containing all stored departments.
+
+### `getActiveDepartments()`
+Filters and returns only departments whose active status is `true` (used for doctor assignment and appointment booking dropdowns).
+
+* **Returns:** `List<Department>` containing active departments.
+
+### `seedDefaultDepartments()`
+Populates the repository with seven default medical departments (`Cardiology`, `Pediatrics`, `Dermatology`, `Neurology`, `Orthopedics`, `General Medicine`, and `Dentistry`) if the repository is currently empty. Intended to run once during application startup before user login.
+
+* **Returns:** `void`
 
 ---
 ---
