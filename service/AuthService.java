@@ -9,12 +9,10 @@ import factory.DoctorFactory;
 import factory.PharmacistFactory;
 import factory.ReceptionistFactory;
 import factory.UserFactory;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
 import model.Role;
 import model.User;
 import repository.Repository;
@@ -23,7 +21,7 @@ import utility.PasswordHasher;
 import utility.SessionManager;
 import utility.Validator;
 
-public class AuthService { //user authentication
+public class AuthService { //user authentication or authorization
     private final Repository<User, String> userRepository;
     private final Map<Role, UserFactory> factories;
 

@@ -30,6 +30,8 @@ The `factory` package implements the **GoF Factory Method** creational design pa
 | **`createUser(String id, String name, String username, String password)`** | `User` | `public abstract` | Factory method overridden by each concrete subclass to instantiate and return its corresponding `User` subtype with a pre-validated ID and hashed password. |
 | **`getIdPrefix()`** | `String` | `public abstract` | Returns the standardized role prefix (without trailing hyphen) passed to `IdGenerator` to produce sequential entity IDs (e.g., `ADM-101`, `DOC-101`). |
 
+--> doctor factory has an extra `createDoctor` method for the other extra fields Doctor includes
+
 ---
 
 #### 5. Integration Flow with `AuthService`
