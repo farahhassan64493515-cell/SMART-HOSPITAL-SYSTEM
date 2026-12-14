@@ -4,6 +4,7 @@ this documentation contains the information needed about the following:
 - `AuthService` class
 - `WorkingHours` class (helper for the Doctor class)
 - `Doctor` class
+- `Department` class
 
 
 ---
@@ -108,7 +109,7 @@ Initializes the service with a user repository and registers all `Role` factorie
 ---
 ---
 
-# `WorkingHours` (`model.WorkingHours`)
+# `WorkingHours` (model.WorkingHours)
 
 Immutable value object representing a daily shift time window (`startTime` to `endTime`) used within `Doctor` weekly schedules. Implements `Serializable` for binary file persistence.
 
@@ -149,7 +150,7 @@ Constructs a validated daily time range.
 ---
 ---
 
-# `Doctor` (`model.Doctor`)
+# `Doctor` (model.Doctor)
 
 Domain model representing a hospital physician. Extends `User` with `Role.DOCTOR` and adds clinical specialty, department assignment, appointment slot duration, consultation fee, and a weekly `DayOfWeek` working schedule. Stored polymorphically in the shared `User` repository.
 
@@ -219,3 +220,62 @@ Creates a fully configured `Doctor` account and validates all clinical fields vi
 ---
 ---
 
+# `Department` (model.Department)
+
+Domain model representing a hospital medical department (e.g., Cardiology, Pediatrics, Dermatology). Implements `Identifiable<String>` and `Serializable` for generic repository persistence, supporting runtime department additions without code modification (Open/Closed Principle).
+
+---
+
+## Fields
+
+| Field | Type | Modifiers | Description |
+| :--- | :--- | :--- | :--- |
+| `serialVersionUID` | `long` | `private static final` | Serialization version identifier (`1L`). |
+| `id` | `String` | `private final` | Unique immutable department identifier (e.g., `"DEPT-001"`). |
+| `name` | `String` | `private` | Department name. |
+| `description` | `String` | `private` | Summary of the department's clinical scope. |
+| `active` | `boolean` | `private` | Active status flag; defaults to `true` upon creation. |
+
+---
+
+## Constructors
+
+### `Department(String id, String name, String description)`
+Creates an active `Department` instance and validates all fields.
+
+* **Parameters:**
+  * `id` — Unique department identifier.
+  * `name` — Department name.
+  * `description` — Department description (cannot be `null`; may be empty).
+* **Throws:**
+  * `ValidationException` — If `id` or `name` is `null`/blank, or if `description` is `null`.
+
+### `Department(String id, String name)`
+Convenience overload that initializes `description` to an empty string (`""`).
+
+* **Parameters:**
+  * `id` — Unique department identifier.
+  * `name` — Department name.
+* **Throws:**
+  * `ValidationException` — If `id` or `name` is `null` or blank.
+
+---
+
+## Public Methods
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getId()` | `String` | Returns the unique department ID (`Identifiable<String>`). |
+| `getName()` | `String` | Returns the department name. |
+| `setName(String name)` | `void` | Updates the department name; throws `ValidationException` if `null` or blank. |
+| `getDescription()` | `String` | Returns the department description. |
+| `setDescription(String desc)` | `void` | Updates the department description; throws `ValidationException` if `null`. |
+| `getActiveStatus()` | `boolean` | Returns `true` if the department is currently active. |
+| `setActive()` | `void` | Marks the department as active (`active = true`). |
+| `setInactive()` | `void` | Marks the department as inactive (`active = false`). |
+| `setActiveStatus(boolean active)` | `void` | Explicitly sets the department's active status. |
+| `toString()` | `String` | Returns `name` for clean rendering in GUI dropdown menus. |
+
+---
+---
+---

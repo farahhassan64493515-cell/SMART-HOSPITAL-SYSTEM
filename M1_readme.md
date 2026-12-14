@@ -14,6 +14,23 @@ this documentation contains the information needed about the following:
 --> There should be **one single** `Repository<User, String>` (persisting to `users.dat`) for all staff users regardless of whether they are an `Admin, Doctor, Pharmacist, Receptionist, or Accountant`.
 
 --> also check how the utility classes should be used.
+---
+## Standard Entity Prefixes
+
+Use consistent prefixes across all services and `.dat` files:
+
+| Entity | Prefix | Example Output |
+| :--- | :--- | :--- |
+| **Admin** | `"ADM"` | `ADM-101` |
+| **Doctor** | `"DOC"` | `DOC-101` |
+| **Receptionist** | `"REC"` | `REC-101` |
+| **Pharmacist** | `"PH"` | `PH-101` |
+| **Accountant** | `"ACC"` | `ACC-101` |
+| **Patient** | `"PAT"` | `PAT-101` |
+| **Appointment** | `"APP"` | `APP-101` |
+| **Medication** | `"MED"` | `MED-101` |
+| **Invoice** | `"INV"` | `INV-101` |
+| **Department** | `"DEPT"` | `DEPT-101` |
 
 ---
 ---
@@ -296,6 +313,7 @@ Use consistent prefixes across all services and `.dat` files:
 | **Appointment** | `"APP"` | `APP-101` |
 | **Medication** | `"MED"` | `MED-101` |
 | **Invoice** | `"INV"` | `INV-101` |
+| **Department** | `"DEPT"` | `DEPT-101` |
 
 ---
 ---
