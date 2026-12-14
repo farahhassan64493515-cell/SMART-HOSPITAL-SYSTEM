@@ -2,6 +2,7 @@ package model;
 
 import exception.ValidationException;
 import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.EnumMap;
 import java.util.Map;
 import utility.Validator;
@@ -29,13 +30,13 @@ public class Doctor extends User{
                     String departmentId, int slotDuration,double fee){
         super(id,name,username,password,Role.DOCTOR);
         setSpecialty(specialty);
-        setDepartmentID(departmentId);
+        setDepartmentId(departmentId);
         setSlotDurationMinutes(slotDuration);
         setConsultationFee(fee);
     }
 
     //setters
-    public final void setDepartmentID(String id){
+    public final void setDepartmentId(String id){
         if(Validator.isEmpty(id)){
             throw new ValidationException("Department ID cannot be null or empty.");
         }
@@ -59,19 +60,34 @@ public class Doctor extends User{
         }
         this.consultationFee=fee;
     }
+    
+    public void setWorkingHours(DayOfWeek day, WorkingHours hours) {
+        if (day == null || hours == null) {
+            throw new ValidationException("Day of week and working hours cannot be null.");
+        }
+        workingSchedule.put(day, hours);
+    }
+    public void setWorkingHours(DayOfWeek day, LocalTime start, LocalTime end) {
+        setWorkingHours(day, new WorkingHours(start, end));
+    }
 
     //getters
     public String getDepartmentId(){return departmentId;}
     public String getSpecialty(){return specialty;}
     public int getSlotDurationMinutes(){return slotDurationMinutes;}
     public double getConsultationFee(){return consultationFee;}
+    public Map<DayOfWeek,WorkingHours> getWorkingSchedule(){return new EnumMap<>(workingSchedule);}
 
-    public boolean isWorkingOn(DayOfWeek day){  //check if the doctor works on a specific day or not
-
+    public boolean isWorkingOn(DayOfWeek day){
+        //check if the doctor works on a specific day or not
+        return workingSchedule.containsKey(day);
     }
 
-    public void getWorkingHours(DayOfWeek day){ //return working hours on a speecific day
-
+    public WorkingHours getWorkingHours(DayOfWeek day){ //return working hours on a speecific day
+        if(isWorkingOn(day)){
+            return workingSchedule.get(day);
+        }
+        return null;
     }
 
     public void removeWorkingDay(DayOfWeek day){

@@ -3,7 +3,7 @@
 this documentation contains the information needed about the following:
 - `AuthService` class
 - `WorkingHours` class (helper for the Doctor class)
-
+- `Doctor` class
 
 
 ---
@@ -148,3 +148,74 @@ Constructs a validated daily time range.
 ---
 ---
 ---
+
+# `Doctor` (`model.Doctor`)
+
+Domain model representing a hospital physician. Extends `User` with `Role.DOCTOR` and adds clinical specialty, department assignment, appointment slot duration, consultation fee, and a weekly `DayOfWeek` working schedule. Stored polymorphically in the shared `User` repository.
+
+---
+
+## Fields
+
+| Field | Type | Modifiers | Description |
+| :--- | :--- | :--- | :--- |
+| `serialVersionUID` | `long` | `private static final` | Serialization version identifier (`1L`). |
+| `specialty` | `String` | `private` | Clinical specialty (e.g., `"Cardiology"`). Defaults to `"unknown"` in the 4-argument constructor. |
+| `departmentId` | `String` | `private` | Identifier of the assigned `Department`. Defaults to `"unknown"` in the 4-argument constructor. |
+| `slotDurationMinutes` | `int` | `private` | Duration of each appointment slot in minutes. Defaults to `30`. |
+| `consultationFee` | `double` | `private` | Standard consultation fee. Defaults to `250.0`. |
+| `workingSchedule` | `Map<DayOfWeek, WorkingHours>` | `private final` | `EnumMap` mapping each working `DayOfWeek` to its shift `WorkingHours`. |
+
+---
+
+## Constructors
+
+### `Doctor(String id, String name, String username, String password)`
+Creates a `Doctor` account with `Role.DOCTOR` and default clinical attributes (`specialty = "unknown"`, `departmentId = "unknown"`, `slotDurationMinutes = 30`, `consultationFee = 250.0`, and an empty `workingSchedule`). Used by `DoctorFactory` during initial user registration.
+
+* **Parameters:**
+  * `id` — Unique staff identifier (e.g., `"DOC-001"`).
+  * `name` — Full name of the doctor.
+  * `username` — Login username.
+  * `password` — Hashed password.
+
+### `Doctor(String id, String name, String username, String password, String specialty, String departmentId, int slotDuration, double fee)`
+Creates a fully configured `Doctor` account and validates all clinical fields via their respective setters.
+
+* **Parameters:**
+  * `id` — Unique staff identifier.
+  * `name` — Full name of the doctor.
+  * `username` — Login username.
+  * `password` — Hashed password.
+  * `specialty` — Clinical specialty.
+  * `departmentId` — Assigned `Department` ID.
+  * `slotDuration` — Appointment slot length in minutes.
+  * `fee` — Consultation fee.
+* **Throws:**
+  * `ValidationException` — If `specialty` or `departmentId` is null/empty, `slotDuration` is not a positive integer, or `fee` is negative.
+
+---
+
+## Public Methods
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getDepartmentId()` | `String` | Returns the assigned department ID. |
+| `setDepartmentId(String id)` | `void` | Updates `departmentId`; throws `ValidationException` if null or empty. |
+| `getSpecialty()` | `String` | Returns the doctor's clinical specialty. |
+| `setSpecialty(String spec)` | `void` | Updates `specialty`; throws `ValidationException` if null or empty. |
+| `getSlotDurationMinutes()` | `int` | Returns the appointment slot length in minutes. |
+| `setSlotDurationMinutes(int minutes)` | `void` | Updates slot duration; throws `ValidationException` if not a positive integer. |
+| `getConsultationFee()` | `double` | Returns the doctor's consultation fee. |
+| `setConsultationFee(double fee)` | `void` | Updates consultation fee; throws `ValidationException` if negative. |
+| `setWorkingHours(DayOfWeek day, WorkingHours hours)` | `void` | Adds or updates working hours for `day`; throws `ValidationException` if either argument is `null`. |
+| `setWorkingHours(DayOfWeek day, LocalTime start, LocalTime end)` | `void` | Convenience overload that constructs a `WorkingHours(start, end)` range and assigns it to `day`. |
+| `getWorkingSchedule()` | `Map<DayOfWeek, WorkingHours>` | Returns a defensive copy (`EnumMap`) of the weekly schedule. |
+| `isWorkingOn(DayOfWeek day)` | `boolean` | Returns `true` if `day` has scheduled hours in `workingSchedule`. |
+| `getWorkingHours(DayOfWeek day)` | `WorkingHours` | Returns the `WorkingHours` for `day`, or `null` if the doctor does not work that day. |
+| `removeWorkingDay(DayOfWeek day)` | `void` | Removes `day` from `workingSchedule`; throws `ValidationException` if `day` is not present in the schedule. |
+
+---
+---
+---
+
