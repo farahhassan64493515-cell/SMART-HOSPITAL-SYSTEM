@@ -305,57 +305,61 @@ Constructs a `DepartmentService` backed by the provided repository (Dependency I
 
 ---
 
-## Public Methods
+## Public Methods Summary
 
-### `createDepartment(String name, String description)`
-Creates and persists a new active `Department` with an auto-generated `"DEPT"` identifier.
+| Method | Returns | Authorization | Description |
+| :--- | :--- | :--- | :--- |
+| `createDepartment(String name, String description)` | `Department` | `Role.ADMIN` | Validates unique name (case-insensitive), generates a `"DEPT"` ID, creates an active department, and saves. |
+| `updateDepartment(String id, String name, String description)` | `Department` | `Role.ADMIN` | Updates an existing department's name and description after checking for duplicate names on other departments. |
+| `setDepartmentActiveStatus(String id, boolean active)` | `Department` | `Role.ADMIN` | Activates or deactivates an existing department and persists the change. |
+| `getDepartmentById(String id)` | `Department` | Any | Retrieves a single department by its unique ID. |
+| `getAllDepartments()` | `List<Department>` | Any | Returns a copy of all departments (active and inactive) from the repository. |
+| `getActiveDepartments()` | `List<Department>` | Any | Returns only departments whose active status is `true`. |
+| `seedDefaultDepartments()` | `void` | Startup | Populates seven default departments if the repository is empty (runs before user login). |
 
-* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
+---
+---
+---
+
+# `DoctorService` (`service.DoctorService`)
+
+Service layer responsible for managing `Doctor` profiles, department assignments, weekly working schedules, and appointment slot generation. Depends on the shared polymorphic `User` repository and `DepartmentService` to enforce active department validation, while restricting mutating operations to `Role.ADMIN`.
+
+---
+
+## Fields
+
+| Field | Type | Modifiers | Description |
+| :--- | :--- | :--- | :--- |
+| `userRepository` | `Repository<User, String>` | `private final` | Shared persistence repository storing `Doctor` instances alongside other `User` roles. |
+| `departmentService` | `DepartmentService` | `private final` | Service used to verify department existence and active status during profile updates. |
+
+---
+
+## Constructor
+
+### `DoctorService(Repository<User, String> userRepository, DepartmentService departmentService)`
+Constructs a `DoctorService` wired to the user repository and department service (Dependency Inversion Principle).
+
 * **Parameters:**
-  * `name` — Department name (trimmed before saving; must be unique, case-insensitive).
-  * `description` — Department scope description (may be empty, cannot be `null`).
-* **Returns:** The newly created `Department`.
+  * `userRepository` — Repository implementation for storing and retrieving `User`/`Doctor` objects.
+  * `departmentService` — Service used to validate department assignments.
 
-### `updateDepartment(String id, String name, String description)`
-Updates the name and description of an existing department.
+---
 
-* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
-* **Parameters:**
-  * `id` — Target department ID.
-  * `name` — Updated department name (trimmed; must not collide with any other department's name).
-  * `description` — Updated department description (cannot be `null`).
-* **Returns:** The updated `Department`.
+## Public Methods Summary
 
-### `setDepartmentActiveStatus(String id, boolean active)`
-Activates or deactivates an existing department without deleting historical references.
-
-* **Authorization:** Requires `Role.ADMIN` via `SessionManager.requireRole(Role.ADMIN)`.
-* **Parameters:**
-  * `id` — Target department ID.
-  * `active` — Desired active status (`true` for active, `false` for inactive).
-* **Returns:** The updated `Department`.
-
-### `getDepartmentById(String id)`
-Retrieves a single department by its unique identifier.
-
-* **Parameters:**
-  * `id` — Target department ID.
-* **Returns:** The matching `Department`.
-
-### `getAllDepartments()`
-Returns a copy of all departments (both active and inactive) in the repository.
-
-* **Returns:** `List<Department>` containing all stored departments.
-
-### `getActiveDepartments()`
-Filters and returns only departments whose active status is `true` (used for doctor assignment and appointment booking dropdowns).
-
-* **Returns:** `List<Department>` containing active departments.
-
-### `seedDefaultDepartments()`
-Populates the repository with seven default medical departments (`Cardiology`, `Pediatrics`, `Dermatology`, `Neurology`, `Orthopedics`, `General Medicine`, and `Dentistry`) if the repository is currently empty. Intended to run once during application startup before user login.
-
-* **Returns:** `void`
+| Method | Returns | Authorization | Description |
+| :--- | :--- | :--- | :--- |
+| `getDoctorById(String id)` | `Doctor` | Any | Retrieves a single `Doctor` by ID and verifies the `User` is an instance of `Doctor`. |
+| `getAllDoctors()` | `List<Doctor>` | Any | Returns all `Doctor` instances (active and inactive) from the shared `User` repository. |
+| `getActiveDoctors()` | `List<Doctor>` | Any | Returns only doctors whose active status is `true`. |
+| `getDoctorsByDepartment(String depId)` | `List<Doctor>` | Any | Returns all active doctors assigned to the specified department ID. |
+| `getSchedule(String id, LocalDate date)` | `WorkingHours` | Any | Returns the doctor's `WorkingHours` for the day of week of `date`, or `null` if off. |
+| `getAvailableTimeSlots(String id, LocalDate date)` | `List<LocalTime>` | Any | Slices the doctor's working hours into slot start times spaced by `slotDurationMinutes` (empty if off/inactive). |
+| `updateDoctorProfile(String id, String specialty, String deptId, int slotMins, double fee)` | `Doctor` | `Role.ADMIN` | Verifies the target department exists and is active, updates the doctor's clinical profile, and saves. |
+| `setDoctorWorkingHours(String id, DayOfWeek day, LocalTime start, LocalTime end)` | `Doctor` | `Role.ADMIN` | Assigns or updates a doctor's working hours for a specific `DayOfWeek` and saves. |
+| `removeDoctorWorkingDay(String id, DayOfWeek day)` | `Doctor` | `Role.ADMIN` | Removes a scheduled working day from the doctor's weekly schedule and saves. |
 
 ---
 ---
