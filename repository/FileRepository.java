@@ -67,6 +67,11 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
             } // oos closes and unlocks tempFile here before moving
             Files.move(tempFile.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
+            try {
+                Files.deleteIfExists(tempFile.toPath());
+            } catch (IOException _) {
+                // ignore cleanup failure so the original DataPersistenceException is preserved
+            }
             throw new DataPersistenceException("Failed to save data to " + filePath, e);
         }
     }
@@ -76,8 +81,18 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
         if(entity==null || entity.getId() == null){
             throw new IllegalArgumentException("Entity and entity ID cannot be null.");
         }
-        data.put(entity.getId(), entity);
-        saveToFile();
+        T previous = data.put(entity.getId(), entity);
+        try {
+            saveToFile();
+        } catch (DataPersistenceException e) {
+            //roll back in-memory map so it stays in sync with disk
+            if (previous != null) {
+                data.put(entity.getId(), previous);
+            } else {
+                data.remove(entity.getId());
+            }
+            throw e;
+        }
     }
 
     @Override
@@ -91,8 +106,14 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
             return false;
         }
         else{
-            data.remove(id);
-            saveToFile();
+            T removed = data.remove(id);
+            try {
+                saveToFile();
+            } catch (DataPersistenceException e) {
+                //roll back in-memory map so it stays in sync with disk
+                data.put(id, removed);
+                throw e;
+            }
             return true;
         }
     }
