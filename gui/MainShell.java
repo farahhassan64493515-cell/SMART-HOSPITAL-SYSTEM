@@ -104,8 +104,8 @@ public class MainShell extends javax.swing.JFrame {
                 break;
 
             case RECEPTIONIST:
-                addNavButton("Patients", () -> showScreen(new JPanel(), "Patients"));
-                addNavButton("Appointments", () -> showScreen(new JPanel(), "Appointments"));
+                addNavButton("Patients", () -> showScreen(new PatientPanel(context), "Patients"));
+                addNavButton("Appointments", () -> showScreen(new AppointmentPanel(context), "Appointments"));
                 addNavButton("Queue", () -> showScreen(new JPanel(), "Queue"));
                 break;
 
