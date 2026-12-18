@@ -62,7 +62,7 @@ public class MainShell extends javax.swing.JFrame {
         
         //display screen
         buildNavigation();
-        showScreen(new JPanel(),"Dashboard");
+        showScreen(new DashboardScreen(context, loggedInUser),"Dashboard");
     }
     
     
@@ -95,7 +95,7 @@ public class MainShell extends javax.swing.JFrame {
     private void buildNavigation() {
         navPanel.removeAll();
         // Available to all roles
-        addNavButton("Dashboard", () -> showScreen(new JPanel(), "Dashboard"));
+        addNavButton("Dashboard", () -> showScreen(new DashboardScreen(context, loggedInUser), "Dashboard"));
         //select which buttons to display (which operations can be done) based on user's role
         switch (loggedInUser.getRole()) {
             case ADMIN:
