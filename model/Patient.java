@@ -16,10 +16,13 @@ public class Patient implements Identifiable<String>, Serializable {
     private final String address;
     private final LocalDate dateOfBirth; //LocalDate makes it easy to calculate age and block future dates
     private final String emergencyContact;
+    // final cuz once object is craeted can't be changed unless by using update
 
     //Private constructor: objects are created only through the Builder
     //why builder? because the appts and patients have a lot of features some of them may be optional and need validation
+    // it validates before it create the object
     //readability and mainly to not switch when typing between parameters 
+    //only created through a builder
     private Patient(Builder builder) {
         this.patientId = builder.patientId.trim();
         this.name = builder.name.trim();
