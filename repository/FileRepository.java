@@ -77,7 +77,7 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
     }
     
     @Override
-    public void save(T entity){ //acts as both save and update
+    public synchronized void save(T entity){ //acts as both save and update
         if(entity==null || entity.getId() == null){
             throw new IllegalArgumentException("Entity and entity ID cannot be null.");
         }
@@ -96,12 +96,12 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
     }
 
     @Override
-    public List<T> findAll(){ //return list of all objects of this entity stored in the file
+    public synchronized List<T> findAll(){ //return list of all objects of this entity stored in the file
         return new ArrayList<>(data.values());
     }
 
     @Override
-    public boolean deleteById(ID id){
+    public synchronized boolean deleteById(ID id){
         if(id==null || data.get(id)==null){
             return false;
         }
@@ -119,7 +119,7 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
     }
 
     @Override
-    public T findById(ID id){ //checks entity exitence and returns it
+    public synchronized T findById(ID id){ //checks entity exitence and returns it
         if(id==null || !(data.containsKey(id))){
             return null;
         }
@@ -127,7 +127,7 @@ public class FileRepository<T extends Identifiable<ID> & Serializable, ID> imple
     }
 
     @Override
-    public boolean existsById(ID id){ //only checks existence without returning the entity
+    public synchronized boolean existsById(ID id){ //only checks existence without returning the entity
         return (id != null) && (data.containsKey(id));
     }
 }
