@@ -11,7 +11,17 @@ Single-threaded implementation of patient check-in, queue ordering, real-time qu
   * `PriorityLevel.java` — Triage urgency levels with numeric priority weights (`EMERGENCY`, `URGENT`, `ELDERLY`, `NORMAL`).
   * `QueueEntry.java` — Represents a checked-in patient token (`A-001`, etc.), patient/appointment/doctor references, age, arrival time, priority, and status. Implements `Identifiable<String>` and `Serializable` (`serialVersionUID = 1L`).
   * `MedicalRecord.java` — Stores clinical visit details, vitals, diagnosis, notes, and requested tests tied to patient, appointment, and doctor IDs. Implements `Identifiable<String>` and `Serializable` (`serialVersionUID = 1L`).
-  * `Prescription.java` — Stores prescribed medication, dosage, frequency, duration, instructions, and timestamp tied to patient, record, and doctor IDs. Implements `Identifiable<String>` and `Serializable` (`serialVersionUID = 1L`).
+  * `Prescription.java` — Stores prescribed medication, dosage, frequency, duration, instructions, and timestamp package service;
+import strategy.* ;
+import observer.*;
+import model.*;
+import repository.*;
+import exception.*;
+import utility.*;
+public class QueueService {
+    
+}
+tied to patient, record, and doctor IDs. Implements `Identifiable<String>` and `Serializable` (`serialVersionUID = 1L`).
 * **`stratgy`**
   * `QueueOrderingStrategy.java` — Strategy interface (`Comparator<QueueEntry>` plus `getName()`) for pluggable queue ordering.
   * `FifoStrategy.java` — Orders waiting entries by earliest arrival time.
