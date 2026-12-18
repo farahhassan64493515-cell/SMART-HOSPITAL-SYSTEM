@@ -98,7 +98,7 @@ public class MainShell extends javax.swing.JFrame {
         switch (loggedInUser.getRole()) {
             case ADMIN:
                 addNavButton("Users", () -> showScreen(new UsersScreen(context, loggedInUser), "Users"));
-                addNavButton("Departments", () -> showScreen(new JPanel(), "Departments"));
+                addNavButton("Departments", () -> showScreen(new DepartmentScreen(context, loggedInUser), "Departments"));
                 addNavButton("Doctors & Schedules", () -> showScreen(new JPanel(), "Doctors & Schedules"));
                 addNavButton("Reports", () -> showScreen(new JPanel(), "Reports"));
                 break;
