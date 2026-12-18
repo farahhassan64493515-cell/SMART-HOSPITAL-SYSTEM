@@ -1,27 +1,39 @@
 package app;
 
+import model.Appointment;
 import model.Department;
 import model.MedicalRecord;
+import model.Patient;
 import model.Prescription;
 import model.User;
 import repository.FileRepository;
 import repository.Repository;
+import service.AppointmentService;
 import service.AuthService;
 import service.ConsultationService;
 import service.DepartmentService;
 import service.DoctorService;
+import service.IAppointmentService;
 import service.IAuthService;
 import service.IDepartmentService;
 import service.IDoctorService;
+import service.IPatientService;
+import service.PatientService;
 import service.ProxyAuthService;
 import service.ProxyDepartmentService;
 import service.ProxyDoctorService;
 import service.QueueService;
 
 public class AppContext {
+
     // repository fields
     private final Repository<User, String> userRepository;
     private final Repository<Department, String> departmentRepository;
+
+    // --- Front Desk (Member 2) Repositories ---
+    private final Repository<Patient, String> patientRepository;
+    private final Repository<Appointment, String> appointmentRepository;
+
     // --- Clinical Flow (Member 3) Repositories ---
     private final Repository<MedicalRecord, String> medicalRecordRepository;
     private final Repository<Prescription, String> prescriptionRepository;
@@ -30,6 +42,11 @@ public class AppContext {
     private final IAuthService authService;
     private final IDepartmentService departmentService;
     private final IDoctorService doctorService;
+
+    // --- Front Desk (Member 2) Services ---
+    private final IPatientService patientService;
+    private final AppointmentService appointmentService; // concrete type: it is also Member 3's AppointmentCompletionHandler
+
     // --- Clinical Flow (Member 3) Services ---
     private final QueueService queueService;
     private final ConsultationService consultationService;
@@ -38,6 +55,11 @@ public class AppContext {
         // initialize repositories
         this.userRepository = new FileRepository<>("data/users.ser");
         this.departmentRepository = new FileRepository<>("data/departments.ser");
+
+        // --- Front Desk (Member 2) Repositories ---
+        this.patientRepository = new FileRepository<>("data/patients.ser");
+        this.appointmentRepository = new FileRepository<>("data/appointments.ser");
+
         // --- Clinical Flow (Member 3) Repositories ---
         this.medicalRecordRepository = new FileRepository<>("data/medical_records.ser");
         this.prescriptionRepository = new FileRepository<>("data/prescriptions.ser");
@@ -47,12 +69,17 @@ public class AppContext {
         this.departmentService = new ProxyDepartmentService(new DepartmentService(departmentRepository));
         this.doctorService = new ProxyDoctorService(new DoctorService(userRepository, departmentService));
 
+        // --- Front Desk (Member 2) Services ---
+        // created after doctorService because AppointmentService needs it
+        this.patientService = new PatientService(patientRepository);
+        this.appointmentService = new AppointmentService(appointmentRepository, patientService, doctorService);
+
         // --- Clinical Flow (Member 3) Services ---
         this.queueService = new QueueService();
         this.consultationService = new ConsultationService(
                 medicalRecordRepository,
                 prescriptionRepository,
-                null, // Wire Member 2's AppointmentCompletionHandler adapter once merged
+                appointmentService, // Member 2's AppointmentCompletionHandler
                 null  // Wire Member 4's PrescriptionHandOffHandler adapter once merged
         );
 
@@ -71,6 +98,15 @@ public class AppContext {
 
     public IDoctorService getDoctorService() {
         return this.doctorService;
+    }
+
+    // --- Front Desk (Member 2) Getters ---
+    public IPatientService getPatientService() {
+        return patientService;
+    }
+
+    public IAppointmentService getAppointmentService() {
+        return appointmentService;
     }
 
     // --- Clinical Flow (Member 3) Getters ---
