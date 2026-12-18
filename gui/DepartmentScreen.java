@@ -8,19 +8,16 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Department;
-import model.User;
 import utility.Validator;
 
 public class DepartmentScreen extends javax.swing.JPanel {
     private final AppContext context;
-    private final User loggedInUser;
     
     ///constructor
-    public DepartmentScreen(AppContext context, User loggedInUser) {
+    public DepartmentScreen(AppContext context) {
         initComponents();
         
         this.context=context;
-        this.loggedInUser=loggedInUser;
         
         // Apply theme
         setBackground(AppTheme.BG_MAIN);
