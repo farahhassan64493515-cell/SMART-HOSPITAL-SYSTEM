@@ -205,7 +205,18 @@ public class DepartmentScreen extends javax.swing.JPanel {
         deptTable.clearSelection();
     }                                        
 
+    private void deptTableMouseClicked(java.awt.event.MouseEvent evt) {
+        int row = deptTable.getSelectedRow();
+        if (row == -1) {
+            return;
+        }
+        Object nameVal = deptTable.getValueAt(row, 1);
+        Object descVal = deptTable.getValueAt(row, 2);
+        nametxt.setText(nameVal != null ? nameVal.toString() : "");
+        descriptiontxt.setText(descVal != null ? descVal.toString() : "");
+    }
 
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -255,6 +266,11 @@ public class DepartmentScreen extends javax.swing.JPanel {
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
+            }
+        });
+        deptTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                deptTableMouseClicked(evt);
             }
         });
         jScrollPane1.setViewportView(deptTable);
@@ -378,7 +394,8 @@ public class DepartmentScreen extends javax.swing.JPanel {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 499, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-    }// </editor-fold>                                                             
+    }// </editor-fold>                        
+                                                          
 
 
     // Variables declaration - do not modify                     
@@ -397,5 +414,5 @@ public class DepartmentScreen extends javax.swing.JPanel {
     private javax.swing.JLabel registeruserlbl;
     private javax.swing.JButton updatebtn;
     private javax.swing.JTextField usernametxt;
-    // End of variables declaration                   
+    // End of variables declaration                             
 }
