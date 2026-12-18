@@ -1,19 +1,15 @@
 package service;
 
 import exception.EntityNotFoundException;
-import exception.UnauthorizedAccessException;
 import exception.ValidationException;
-
 import java.util.ArrayList;
 import java.util.List;
 import model.Department;
-import model.Role;
 import repository.Repository;
 import utility.IdGenerator;
-import utility.SessionManager;
 import utility.Validator;
 
-public class DepartmentService {
+public class DepartmentService implements IDepartmentService {
     private final Repository<Department, String> departmentRepository;
 
     public DepartmentService(Repository<Department, String> repo){
@@ -25,11 +21,9 @@ public class DepartmentService {
 
     /**
     @throws ValidationException if null or empty name, or null description
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
     */
+    @Override
     public Department createDepartment(String name, String description){
-        //only ADMIN has the authority to create new Departments
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         //validate inputs
         if(Validator.isEmpty(name)){
             throw new ValidationException("Name cannot be null or empty");
@@ -54,12 +48,10 @@ public class DepartmentService {
     /**
     @throws ValidationException if null or empty name or id, or null description
     @throws ValidationException if entered name is a duplicate
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
     @throws EntityNotFoundException if no department exists with the entered ID
     */
+    @Override
     public Department updateDepartment(String id, String name, String description){
-        //only ADMIN has the authority to update existing Departments
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         //validate inputs
         if(Validator.isEmpty(id)){
             throw new ValidationException("Department ID cannot be null or empty");
@@ -91,12 +83,10 @@ public class DepartmentService {
 
     /**
     @throws ValidationException if null or empty id
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
     @throws EntityNotFoundException if no department exists with the entered ID
     */
+    @Override
     public Department setDepartmentActiveStatus(String id, boolean active){
-        //only ADMIN has the authority to update existing Departments active status
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         //validate inputs
         if(Validator.isEmpty(id)){
             throw new ValidationException("Department ID cannot be null or empty");
@@ -116,6 +106,7 @@ public class DepartmentService {
     @throws ValidationException if null or empty id
     @throws EntityNotFoundException if no department exists with the entered ID
     */
+    @Override
     public Department getDepartmentById(String id){
         //validate inputs
         if(Validator.isEmpty(id)){
@@ -129,13 +120,15 @@ public class DepartmentService {
         return dep;
     }
 
+    @Override
     public List<Department> getAllDepartments(){
-        return new ArrayList<Department>(departmentRepository.findAll());
+        return new ArrayList<>(departmentRepository.findAll());
     }
 
+    @Override
     public List<Department> getActiveDepartments(){
         List<Department> allDepts=departmentRepository.findAll();
-        List<Department> activeDepts=new ArrayList<Department>();
+        List<Department> activeDepts=new ArrayList<>();
         for (Department d: allDepts){
             if(d.getActiveStatus()){
                 activeDepts.add(d);
@@ -144,6 +137,7 @@ public class DepartmentService {
         return activeDepts;
     }
 
+    @Override
     public void seedDefaultDepartments() {
         if (!departmentRepository.findAll().isEmpty()) {
             return;
@@ -165,5 +159,4 @@ public class DepartmentService {
             departmentRepository.save(new Department(id, entry[0], entry[1]));
         }
     }
-
 }
