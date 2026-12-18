@@ -19,7 +19,7 @@ public class Patient implements Identifiable<String>, Serializable {
 
     //Private constructor: objects are created only through the Builder
     //why builder? because the appts and patients have a lot of features some of them may be optional and need validation
-    //readability
+    //readability and mainly to not switch when typing between parameters 
     private Patient(Builder builder) {
         this.patientId = builder.patientId.trim();
         this.name = builder.name.trim();
