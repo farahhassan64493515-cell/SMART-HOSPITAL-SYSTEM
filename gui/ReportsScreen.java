@@ -73,7 +73,10 @@ public class ReportsScreen extends JPanel {
         reportTypeCmb = new JComboBox<>(new String[]{
             "Doctors by Department",
             "Users Summary",
-            "Departments Overview"
+            "Departments Overview",
+            "Appointments Summary",
+            "Low-Stock Medication",
+            "Revenue Report"
         });
         reportTypeCmb.setFont(AppTheme.FONT_BODY);
         reportTypeCmb.setForeground(AppTheme.TEXT_PRIMARY);
@@ -251,6 +254,30 @@ public class ReportsScreen extends JPanel {
                             isActive ? "Active" : "Inactive"
                         });
                     }
+                    break;
+
+                case "Appointments Summary":
+                    tableModel.setColumnIdentifiers(new String[]{
+                        "ID", "Patient", "Doctor", "Date", "Time", "Status"
+                    });
+                    // TODO: Add AppointmentService logic here
+                    
+                    break;
+
+                case "Low-Stock Medication":
+                    tableModel.setColumnIdentifiers(new String[]{
+                        "ID", "Medication", "Stock", "Reorder Level", "Unit Price", "Status"
+                    });
+                    // TODO: Add Pharmacy/InventoryService logic here
+                    
+                    break;
+
+                case "Revenue Report":
+                    tableModel.setColumnIdentifiers(new String[]{
+                        "Invoice ID", "Patient", "Date", "Total", "Paid", "Remaining", "Status"
+                    });
+                    // TODO: Add Billing/InvoiceService logic here
+                    
                     break;
             }
 
