@@ -1,36 +1,33 @@
 package model;
 
-public interface AppointmentState {
+import exception.ValidationException;
+import java.io.Serializable;
+
+//State Design Pattern: every appointment status is its own class.
+//By default, every transition is not allowed. Each state class overrides
+//only the transitions that are valid from that state.
+//Extends Serializable so an Appointment (which holds a state) can be saved by FileRepository.
+public interface AppointmentState extends Serializable {
 
     AppointmentStatus getStatus();
 
     default AppointmentState checkIn() {
-        throw new IllegalStateException(
-                "Cannot check in from state: " + getStatus()
-        );
+        throw new ValidationException("Cannot check in an appointment that is " + getStatus() + ".");
     }
 
     default AppointmentState startConsultation() {
-        throw new IllegalStateException(
-                "Cannot start consultation from state: " + getStatus()
-        );
+        throw new ValidationException("Cannot start a consultation for an appointment that is " + getStatus() + ".");
     }
 
     default AppointmentState complete() {
-        throw new IllegalStateException(
-                "Cannot complete appointment from state: " + getStatus()
-        );
+        throw new ValidationException("Cannot complete an appointment that is " + getStatus() + ".");
     }
 
     default AppointmentState cancel() {
-        throw new IllegalStateException(
-                "Cannot cancel appointment from state: " + getStatus()
-        );
+        throw new ValidationException("Cannot cancel an appointment that is " + getStatus() + ".");
     }
 
     default AppointmentState markNoShow() {
-        throw new IllegalStateException(
-                "Cannot mark as no-show from state: " + getStatus()
-        );
+        throw new ValidationException("Cannot mark as no-show an appointment that is " + getStatus() + ".");
     }
 }

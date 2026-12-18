@@ -1,26 +1,36 @@
-
 package model;
 
-import java.time.LocalDate;//2002-2-2009
+import exception.ValidationException;
+import java.io.Serializable;
+import java.time.LocalDate;
+import utility.Validator;
 
-public class Patient {
+public class Patient implements Identifiable<String>, Serializable {
 
-    // Patient attributes
+    private static final long serialVersionUID = 1L;
+
+    //Patient attributes
     private final String patientId;
     private final String name;
     private final String phone;
     private final String address;
-    private final LocalDate dateOfBirth;// local date to easily calculate the age of the patient or to make sure it's not in the future 
+    private final LocalDate dateOfBirth; //LocalDate makes it easy to calculate age and block future dates
     private final String emergencyContact;
 
-    // Private constructor: objects are created through the Builder
+    //Private constructor: objects are created only through the Builder
     private Patient(Builder builder) {
-        this.patientId = builder.patientId;
-        this.name = builder.name;
-        this.phone = builder.phone;
-        this.address = builder.address;
+        this.patientId = builder.patientId.trim();
+        this.name = builder.name.trim();
+        this.phone = builder.phone.trim();
+        this.address = builder.address.trim();
         this.dateOfBirth = builder.dateOfBirth;
-        this.emergencyContact = builder.emergencyContact;
+        this.emergencyContact = builder.emergencyContact.trim();
+    }
+
+    //Required by Identifiable so FileRepository can store patients by ID
+    @Override
+    public String getId() {
+        return patientId;
     }
 
     // Getters
@@ -48,7 +58,16 @@ public class Patient {
         return emergencyContact;
     }
 
-    // Allows creating an updated copy of an existing patient
+    public int getAge() {
+        return java.time.Period.between(dateOfBirth, LocalDate.now()).getYears();
+    }
+
+    //Phone with spaces, dashes, dots and brackets removed (used for duplicate checks)
+    public String getNormalizedPhone() {
+        return phone.replaceAll("[\\s().-]", "");
+    }
+
+    //Creates a builder holding this patient's data, used to edit a patient
     public Builder toBuilder() {
         return new Builder()
                 .patientId(patientId)
@@ -59,7 +78,12 @@ public class Patient {
                 .emergencyContact(emergencyContact);
     }
 
-    // Builder Design Pattern
+    @Override
+    public String toString() {
+        return patientId + " - " + name; //for dropdown menus in the GUI
+    }
+
+    //Builder Design Pattern
     public static class Builder {
 
         private String patientId;
@@ -99,50 +123,41 @@ public class Patient {
             return this;
         }
 
-        // Builds and validates the Patient object
+        // Validates and builds the Patient object
         public Patient build() {
-
             validate();
-
             return new Patient(this);
         }
 
         private void validate() {
-
-            if (isEmpty(patientId) ||
-                isEmpty(name) ||
-                isEmpty(phone) ||
-                isEmpty(address) ||
-                dateOfBirth == null ||
-                isEmpty(emergencyContact)) {
-
-                throw new IllegalArgumentException(
-                        "All patient fields are required."
-                );
+            if (Validator.isEmpty(patientId)) {
+                throw new ValidationException("Patient ID is required.");
             }
-
+            if (Validator.isEmpty(name)) {
+                throw new ValidationException("Patient name is required.");
+            }
+            if (Validator.isEmpty(phone)) {
+                throw new ValidationException("Phone number is required.");
+            }
             if (!isValidPhone(phone)) {
-                throw new IllegalArgumentException(
-                        "Invalid phone number format."
-                );
+                throw new ValidationException("Invalid phone number format (7-15 digits, optional +).");
             }
-
+            if (Validator.isEmpty(address)) {
+                throw new ValidationException("Address is required.");
+            }
+            if (dateOfBirth == null) {
+                throw new ValidationException("Date of birth is required.");
+            }
             if (dateOfBirth.isAfter(LocalDate.now())) {
-                throw new IllegalArgumentException(
-                        "Date of birth cannot be in the future."
-                );
+                throw new ValidationException("Date of birth cannot be in the future.");
             }
-        }
-
-        private boolean isEmpty(String value) {
-            return value == null || value.isBlank();
+            if (Validator.isEmpty(emergencyContact)) {
+                throw new ValidationException("Emergency contact is required.");
+            }
         }
 
         private boolean isValidPhone(String phone) {
-
-            String normalizedPhone =
-                    phone.replaceAll("[\\s().-]", "");
-
+            String normalizedPhone = phone.replaceAll("[\\s().-]", "");
             return normalizedPhone.matches("\\+?[0-9]{7,15}");
         }
     }

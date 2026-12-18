@@ -1,34 +1,43 @@
-
 package model;
 
+import exception.ValidationException;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import utility.Validator;
 
-public class Appointment {
+public class Appointment implements Identifiable<String>, Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     // Appointment attributes
     private final String appointmentId;
     private final String patientId;
     private final String doctorId;
     private final String departmentId;
-
     private final LocalDate appointmentDate;
     private final LocalTime startTime;
     private final LocalTime endTime;
 
-    // Current appointment state
+    // Current appointment state (State Design Pattern)
     private AppointmentState state;
 
-    // Private constructor
+    // Private constructor: objects are created only through the Builder
     private Appointment(Builder builder) {
-        this.appointmentId = builder.appointmentId;
-        this.patientId = builder.patientId;
-        this.doctorId = builder.doctorId;
-        this.departmentId = builder.departmentId;
+        this.appointmentId = builder.appointmentId.trim();
+        this.patientId = builder.patientId.trim();
+        this.doctorId = builder.doctorId == null ? null : builder.doctorId.trim();
+        this.departmentId = builder.departmentId == null ? null : builder.departmentId.trim();
         this.appointmentDate = builder.appointmentDate;
         this.startTime = builder.startTime;
         this.endTime = builder.endTime;
         this.state = builder.state;
+    }
+
+    //Required by Identifiable so FileRepository can store appointments by ID
+    @Override
+    public String getId() {
+        return appointmentId;
     }
 
     // Getters
@@ -64,7 +73,13 @@ public class Appointment {
         return state.getStatus();
     }
 
-    // State transitions
+    //True while the appointment still holds its slot (used for slot availability)
+    public boolean occupiesSlot() {
+        AppointmentStatus s = state.getStatus();
+        return s != AppointmentStatus.CANCELLED && s != AppointmentStatus.NO_SHOW;
+    }
+
+    //State transitions: the current state decides if the move is allowed.
     public void checkIn() {
         state = state.checkIn();
     }
@@ -85,7 +100,7 @@ public class Appointment {
         state = state.markNoShow();
     }
 
-    // Creates a builder containing the current appointment data
+    //Creates a builder holding this appointment's data (used for rescheduling)
     public Builder toBuilder() {
         return new Builder()
                 .appointmentId(appointmentId)
@@ -98,19 +113,22 @@ public class Appointment {
                 .state(state);
     }
 
-    // Builder Design Pattern
+    @Override
+    public String toString() {
+        return appointmentId + " | " + appointmentDate + " " + startTime + "-" + endTime + " | " + getStatus();
+    }
+
+    //Builder Design Pattern
     public static class Builder {
 
         private String appointmentId;
         private String patientId;
         private String doctorId;
         private String departmentId;
-
         private LocalDate appointmentDate;
         private LocalTime startTime;
         private LocalTime endTime;
-
-        private AppointmentState state = new BookedState();
+        private AppointmentState state = new BookedState(); // every new appointment starts as BOOKED
 
         public Builder appointmentId(String appointmentId) {
             this.appointmentId = appointmentId;
@@ -147,54 +165,37 @@ public class Appointment {
             return this;
         }
 
+        //private: outside code cannot force a state, it must use the transitions
         private Builder state(AppointmentState state) {
             this.state = state;
             return this;
         }
 
+        //Validates and builds the Appointment object
         public Appointment build() {
             validate();
             return new Appointment(this);
         }
 
         private void validate() {
-
-            if (isEmpty(appointmentId) || isEmpty(patientId)) {
-                throw new IllegalArgumentException(
-                        "Appointment ID and Patient ID are required."
-                );
+            if (Validator.isEmpty(appointmentId)) {
+                throw new ValidationException("Appointment ID is required.");
             }
-
-            if (isEmpty(doctorId) && isEmpty(departmentId)) {
-                throw new IllegalArgumentException(
-                        "A doctor or department must be selected."
-                );
+            if (Validator.isEmpty(patientId)) {
+                throw new ValidationException("Patient ID is required.");
             }
-
-            if (appointmentDate == null ||
-                startTime == null ||
-                endTime == null) {
-
-                throw new IllegalArgumentException(
-                        "Appointment date and time are required."
-                );
+            if (Validator.isEmpty(doctorId) && Validator.isEmpty(departmentId)) {
+                throw new ValidationException("A doctor or department must be selected.");
             }
-
+            if (appointmentDate == null || startTime == null || endTime == null) {
+                throw new ValidationException("Appointment date and time are required.");
+            }
             if (!endTime.isAfter(startTime)) {
-                throw new IllegalArgumentException(
-                        "End time must be after start time."
-                );
+                throw new ValidationException("End time must be after start time.");
             }
-
             if (state == null) {
-                throw new IllegalArgumentException(
-                        "Appointment state cannot be null."
-                );
+                throw new ValidationException("Appointment state cannot be null.");
             }
-        }
-
-        private boolean isEmpty(String value) {
-            return value == null || value.isBlank();
         }
     }
 }
