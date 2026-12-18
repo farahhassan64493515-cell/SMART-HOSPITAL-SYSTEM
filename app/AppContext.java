@@ -2,6 +2,8 @@ package app;
 
 import model.Appointment;
 import model.Department;
+import model.DispenseRecord;
+import model.Invoice;
 import model.MedicalRecord;
 import model.Patient;
 import model.Prescription;
@@ -10,6 +12,7 @@ import repository.FileRepository;
 import repository.Repository;
 import service.AppointmentService;
 import service.AuthService;
+import service.BillingService;
 import service.ConsultationService;
 import service.DepartmentService;
 import service.DoctorService;
@@ -37,6 +40,9 @@ public class AppContext {
     // --- Clinical Flow (Member 3) Repositories ---
     private final Repository<MedicalRecord, String> medicalRecordRepository;
     private final Repository<Prescription, String> prescriptionRepository;
+    private final Repository<Medication, String> medicationRepository;
+    private final Repository<DispenseRecord, String> dispenseRepository;
+    private final Repository<Invoice, String> invoiceRepository;
 
     // service fields
     private final IAuthService authService;
@@ -50,6 +56,8 @@ public class AppContext {
     // --- Clinical Flow (Member 3) Services ---
     private final QueueService queueService;
     private final ConsultationService consultationService;
+    private final IPharmacyService pharmacyService;
+    private final IBillingService billingService;
 
     public AppContext() {
         // initialize repositories
@@ -63,6 +71,9 @@ public class AppContext {
         // --- Clinical Flow (Member 3) Repositories ---
         this.medicalRecordRepository = new FileRepository<>("data/medical_records.ser");
         this.prescriptionRepository = new FileRepository<>("data/prescriptions.ser");
+        this.medicationRepository = new FileRepository<>("data/medications.ser");
+        this.dispenseRepository = new FileRepository<>("data/dispenses.ser");
+        this.invoiceRepository = new FileRepository<>("data/invoices.ser");
 
         // initialize services
         this.authService = new ProxyAuthService(new AuthService(userRepository));
@@ -82,6 +93,7 @@ public class AppContext {
                 appointmentService, // Member 2's AppointmentCompletionHandler
                 null  // Wire Member 4's PrescriptionHandOffHandler adapter once merged
         );
+        consultationService.addListener(billing);
 
         // defaults
         authService.seedDefaultAdmin();
@@ -116,5 +128,13 @@ public class AppContext {
 
     public ConsultationService getConsultationService() {
         return consultationService;
+    }
+
+    public IPharmacyService getPharmacyService() {
+        return pharmacyService;
+    }
+
+    public IBillingService getBillingService() {
+        return billingService;
     }
 }
