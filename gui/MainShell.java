@@ -99,7 +99,7 @@ public class MainShell extends javax.swing.JFrame {
             case ADMIN:
                 addNavButton("Users", () -> showScreen(new UsersScreen(context, loggedInUser), "Users"));
                 addNavButton("Departments", () -> showScreen(new DepartmentScreen(context), "Departments"));
-                addNavButton("Doctors & Schedules", () -> showScreen(new JPanel(), "Doctors & Schedules"));
+                addNavButton("Doctors & Schedules", () -> showScreen(new DoctorsScreen(context, loggedInUser), "Doctors & Schedules"));
                 addNavButton("Reports", () -> showScreen(new JPanel(), "Reports"));
                 break;
 
