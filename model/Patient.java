@@ -22,6 +22,7 @@ public class Patient implements Identifiable<String>, Serializable {
     //why builder? because the appts and patients have a lot of features some of them may be optional and need validation
     // it validates before it create the object
     //readability and mainly to not switch when typing between parameters 
+    //TO BUILDER IS THE ONLY WAY TO UPDATE THE PATIENT INFORMATION IT CREATES  a new one with old info
     //only created through a builder
     private Patient(Builder builder) {
         this.patientId = builder.patientId.trim();
