@@ -18,13 +18,15 @@ public class Patient implements Identifiable<String>, Serializable {
     private final String emergencyContact;
 
     //Private constructor: objects are created only through the Builder
+    //why builder? because the appts and patients have a lot of features some of them may be optional and need validation
+    //readability
     private Patient(Builder builder) {
         this.patientId = builder.patientId.trim();
         this.name = builder.name.trim();
         this.phone = builder.phone.trim();
         this.address = builder.address.trim();
         this.dateOfBirth = builder.dateOfBirth;
-        this.emergencyContact = builder.emergencyContact.trim();
+        this.emergencyContact = builder.emergencyContact.trim();// if sth was not added would be set to null
     }
 
     //Required by Identifiable so FileRepository can store patients by ID
