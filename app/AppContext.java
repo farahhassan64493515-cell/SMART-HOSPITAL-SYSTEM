@@ -8,6 +8,7 @@ import model.MedicalRecord;
 import model.Patient;
 import model.Prescription;
 import model.User;
+import model.Medication;
 import repository.FileRepository;
 import repository.Repository;
 import service.AppointmentService;
@@ -22,10 +23,15 @@ import service.IDepartmentService;
 import service.IDoctorService;
 import service.IPatientService;
 import service.PatientService;
+import service.PharmacyService;
 import service.ProxyAuthService;
+import service.ProxyBillingService;
 import service.ProxyDepartmentService;
 import service.ProxyDoctorService;
+import service.ProxyPharmacyService;
 import service.QueueService;
+import service.IPharmacyService;
+import service.IBillingService;
 
 public class AppContext {
 
@@ -79,6 +85,23 @@ public class AppContext {
         this.authService = new ProxyAuthService(new AuthService(userRepository));
         this.departmentService = new ProxyDepartmentService(new DepartmentService(departmentRepository));
         this.doctorService = new ProxyDoctorService(new DoctorService(userRepository, departmentService));
+        //member 4 services 
+         BillingService billing = new BillingService(
+                invoiceRepository,
+                medicalRecordRepository,
+                prescriptionRepository,
+                medicationRepository,
+                dispenseRepository,
+                doctorService
+        );
+        this.billingService = new ProxyBillingService(billing);
+        PharmacyService pharmacy = new PharmacyService(
+                medicationRepository,
+                prescriptionRepository,
+                dispenseRepository,
+                billing
+        );
+        this.pharmacyService = new ProxyPharmacyService(pharmacy);
 
         // --- Front Desk (Member 2) Services ---
         // created after doctorService because AppointmentService needs it

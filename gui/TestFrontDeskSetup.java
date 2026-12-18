@@ -1,4 +1,4 @@
-package app;
+package gui;
 
 import gui.LoginScreen;
 import java.time.DayOfWeek;
@@ -8,7 +8,7 @@ import javax.swing.SwingUtilities;
 import model.Department;
 import model.Role;
 import model.User;
-
+import app.AppContext;
 // TEST ONLY (Member 2): creates a receptionist and 2 doctors, then opens the login screen.
 public class TestFrontDeskSetup {
 
