@@ -30,10 +30,9 @@ public class MainShell extends javax.swing.JFrame {
         setSize(1100, 680);
         setLocationRelativeTo(null);
         
-        //apply theme
+        //------apply theme--------
         getContentPane().setBackground(AppTheme.BG_MAIN);
 
-        //sidebar
         sidebarPanel.setBackground(AppTheme.SIDEBAR_BG);
         navPanel.setBackground(AppTheme.SIDEBAR_BG);
 
@@ -55,7 +54,6 @@ public class MainShell extends javax.swing.JFrame {
 
         AppTheme.styleDangerButton(logoutbtn);
 
-        //main area
         mainPanel.setBackground(AppTheme.BG_MAIN);
         contentPanel.setBackground(AppTheme.BG_MAIN);
         headerPanel.setBackground(AppTheme.BG_CARD);
@@ -99,7 +97,7 @@ public class MainShell extends javax.swing.JFrame {
         //select which buttons to display (which operations can be done) based on user's role
         switch (loggedInUser.getRole()) {
             case ADMIN:
-                addNavButton("Users", () -> showScreen(new JPanel(), "Users"));
+                addNavButton("Users", () -> showScreen(new UsersScreen(context, loggedInUser), "Users"));
                 addNavButton("Departments", () -> showScreen(new JPanel(), "Departments"));
                 addNavButton("Doctors & Schedules", () -> showScreen(new JPanel(), "Doctors & Schedules"));
                 addNavButton("Reports", () -> showScreen(new JPanel(), "Reports"));
