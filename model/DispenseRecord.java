@@ -55,6 +55,17 @@ public class DispenseRecord implements Identifiable<String>, Serializable {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public DispenseStatus getStatus() { return status; }
 
+    public synchronized DispenseRecord copy() {
+        DispenseRecord copy = new DispenseRecord(dispenseId, prescriptionId, medicationId,
+                medicationName, requestedQuantity, createdAt);
+        if (dispensedQuantity > 0) {
+            copy.recordDispensing(dispensedQuantity);
+        } else if (status == DispenseStatus.REJECTED) {
+            copy.reject();
+        }
+        return copy;
+    }
+
     public synchronized void recordDispensing(int quantity) {
         if (status == DispenseStatus.REJECTED || status == DispenseStatus.FULFILLED) {
             throw new ValidationException("This dispense request is already closed.");

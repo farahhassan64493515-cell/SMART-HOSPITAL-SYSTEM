@@ -49,6 +49,10 @@ public class Medication implements Identifiable<String>, Serializable {
     public int getStockQuantity() { return stockQuantity; }
     public int getReorderThreshold() { return reorderThreshold; }
 
+    public Medication copy() {
+        return new Medication(medicationId, name, unitPrice, stockQuantity, reorderThreshold);
+    }
+
     public boolean isLowStock() {
         return stockQuantity <= reorderThreshold;
     }
