@@ -1,0 +1,21 @@
+# Java build output
+*.class
+/out/
+/build/
+/target/
+/bin/
+
+# Runtime data and temporary files
+/data/*.ser
+/data/*.tmp
+
+# IDE metadata
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
