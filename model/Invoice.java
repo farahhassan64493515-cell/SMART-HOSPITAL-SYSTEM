@@ -38,7 +38,7 @@ public class Invoice implements Identifiable<String>, Serializable {
         if (createdAt == null) {
             throw new ValidationException("Invoice creation time cannot be null.");
         }
-        if (charges == null || charges.isEmpty() || charges.contains(null)) {
+        if (charges == null || charges.isEmpty() || hasNullCharge(charges)) {
             throw new ValidationException("An invoice must contain at least one valid charge.");
         }
         this.invoiceId = invoiceId.trim();
@@ -151,5 +151,12 @@ public class Invoice implements Identifiable<String>, Serializable {
         }
         payments.add(payment);
         paymentIds.add(payment.getPaymentId());
+    }
+
+    private static boolean hasNullCharge(List<Charge> charges) {
+        for (Charge charge : charges) {
+            if (charge == null) return true;
+        }
+        return false;
     }
 }

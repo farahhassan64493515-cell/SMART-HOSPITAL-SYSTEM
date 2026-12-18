@@ -35,12 +35,14 @@ public class PharmacyBillingPanel extends JPanel {
     private final boolean canUsePharmacy;
     private final boolean canUseBilling;
     private final DefaultTableModel inventoryModel = readOnlyModel("ID", "Medication", "Unit Price", "Stock", "Reorder At", "Status");
-    private final DefaultTableModel prescriptionModel = readOnlyModel("Prescription", "Patient", "Medication", "Dosage", "Frequency", "Duration", "Instructions");
+    private final DefaultTableModel prescriptionModel = readOnlyModel("Prescription", "Patient", "Medication", "Available", "Dosage", "Frequency", "Duration", "Instructions");
     private final DefaultTableModel invoiceModel = readOnlyModel("Invoice", "Patient", "Consultation", "Total", "Paid", "Balance", "Status");
     private final JTable inventoryTable = new JTable(inventoryModel);
     private final JTable prescriptionTable = new JTable(prescriptionModel);
     private final JTable invoiceTable = new JTable(invoiceModel);
-    private final JLabel lowStockLabel = new JLabel("Low stock: 0");
+    private final JLabel medicationCountLabel = metricValue("0");
+    private final JLabel lowStockLabel = metricValue("0");
+    private final JLabel outOfStockLabel = metricValue("0");
 
     public PharmacyBillingPanel(AppContext context, User user) {
         if (context == null || user == null) throw new IllegalArgumentException("Application context and user are required.");
@@ -64,46 +66,75 @@ public class PharmacyBillingPanel extends JPanel {
     }
 
     private JPanel buildPrescriptionTab() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        JPanel panel = new JPanel(new BorderLayout(16, 16));
         panel.setBackground(AppTheme.BG_MAIN);
-        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        AppTheme.styleTable(prescriptionTable);
-        panel.add(new JScrollPane(prescriptionTable), BorderLayout.CENTER);
+        panel.setBorder(BorderFactory.createEmptyBorder(22, 24, 24, 24));
+        panel.add(sectionHeader("Pending Prescriptions", "Review medication availability before dispensing."), BorderLayout.NORTH);
 
+        JPanel tableCard = new JPanel(new BorderLayout(12, 12));
+        AppTheme.styleCard(tableCard);
+        tableCard.add(tableToolbar("Prescription queue", "Select a prescription to dispense or reject.",
+                prescriptionActions()), BorderLayout.NORTH);
+        AppTheme.styleTable(prescriptionTable);
+        tableCard.add(new JScrollPane(prescriptionTable), BorderLayout.CENTER);
+        panel.add(tableCard, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel prescriptionActions() {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        actions.setOpaque(false);
         JButton dispense = button("Dispense / Continue", AppTheme.SUCCESS);
         JButton reject = button("Reject", AppTheme.DANGER);
-        JButton refresh = button("Refresh", AppTheme.PRIMARY);
+        JButton refresh = secondaryButton("Refresh");
         dispense.addActionListener(event -> dispenseSelected());
         reject.addActionListener(event -> rejectSelected());
         refresh.addActionListener(event -> refreshAll());
         actions.add(dispense);
         actions.add(reject);
         actions.add(refresh);
-        panel.add(actions, BorderLayout.SOUTH);
-        return panel;
+        return actions;
     }
 
     private JPanel buildInventoryTab() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        JPanel panel = new JPanel(new BorderLayout(16, 16));
         panel.setBackground(AppTheme.BG_MAIN);
-        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        AppTheme.styleTable(inventoryTable);
-        panel.add(new JScrollPane(inventoryTable), BorderLayout.CENTER);
+        panel.setBorder(BorderFactory.createEmptyBorder(22, 24, 24, 24));
+        panel.add(sectionHeader("Pharmacy Inventory", "Track medication stock, reorder levels, and availability."), BorderLayout.NORTH);
 
+        JPanel content = new JPanel(new BorderLayout(16, 16));
+        content.setOpaque(false);
+        JPanel metrics = new JPanel(new GridLayout(1, 3, 14, 0));
+        metrics.setOpaque(false);
+        metrics.add(metricCard("MEDICATIONS", medicationCountLabel, "Catalogued medicines", AppTheme.PRIMARY));
+        metrics.add(metricCard("LOW STOCK", lowStockLabel, "At or below reorder level", AppTheme.WARNING));
+        metrics.add(metricCard("OUT OF STOCK", outOfStockLabel, "Needs immediate attention", AppTheme.DANGER));
+        content.add(metrics, BorderLayout.NORTH);
+
+        JPanel tableCard = new JPanel(new BorderLayout(12, 12));
+        AppTheme.styleCard(tableCard);
+        tableCard.add(tableToolbar("Medication inventory", "Stock levels update immediately after every dispense.",
+                inventoryActions()), BorderLayout.NORTH);
+        AppTheme.styleTable(inventoryTable);
+        tableCard.add(new JScrollPane(inventoryTable), BorderLayout.CENTER);
+        content.add(tableCard, BorderLayout.CENTER);
+        panel.add(content, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel inventoryActions() {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        actions.setOpaque(false);
         JButton addMedication = button("Add Medication", AppTheme.PRIMARY);
         JButton addStock = button("Add Stock", AppTheme.SUCCESS);
-        JButton refresh = button("Refresh", AppTheme.PRIMARY);
+        JButton refresh = secondaryButton("Refresh");
         addMedication.addActionListener(event -> addMedication());
         addStock.addActionListener(event -> addStock());
         refresh.addActionListener(event -> refreshAll());
         actions.add(addMedication);
         actions.add(addStock);
         actions.add(refresh);
-        actions.add(lowStockLabel);
-        panel.add(actions, BorderLayout.SOUTH);
-        return panel;
+        return actions;
     }
 
     private JPanel buildBillingTab() {
@@ -255,8 +286,11 @@ public class PharmacyBillingPanel extends JPanel {
             }
             prescriptionModel.setRowCount(0);
             for (Prescription prescription : data.prescriptions) {
+                Medication medication = findMedication(data.inventory, prescription.getMedicationName());
+                String availability = medication == null ? "NOT IN INVENTORY"
+                        : medication.getStockQuantity() + (medication.isLowStock() ? " (LOW)" : "");
                 prescriptionModel.addRow(new Object[]{prescription.getId(), prescription.getPatientId(),
-                        prescription.getMedicationName(), prescription.getDosage(), prescription.getFrequency(),
+                        prescription.getMedicationName(), availability, prescription.getDosage(), prescription.getFrequency(),
                         prescription.getDuration(), prescription.getInstructions()});
             }
             invoiceModel.setRowCount(0);
@@ -264,7 +298,10 @@ public class PharmacyBillingPanel extends JPanel {
                 invoiceModel.addRow(new Object[]{invoice.getId(), invoice.getPatientId(), invoice.getConsultationId(),
                         invoice.getTotal(), invoice.getAmountPaid(), invoice.getBalance(), invoice.getPaymentStatus()});
             }
-            lowStockLabel.setText("Low stock: " + data.lowStockCount);
+            medicationCountLabel.setText(String.valueOf(data.inventory.size()));
+            lowStockLabel.setText(String.valueOf(data.lowStockCount));
+            long outOfStock = data.inventory.stream().filter(medication -> medication.getStockQuantity() == 0).count();
+            outOfStockLabel.setText(String.valueOf(outOfStock));
         });
     }
 
@@ -299,6 +336,61 @@ public class PharmacyBillingPanel extends JPanel {
         return button;
     }
 
+    private static JButton secondaryButton(String text) {
+        JButton button = new JButton(text);
+        AppTheme.styleSecondaryButton(button);
+        return button;
+    }
+
+    private static JPanel sectionHeader(String titleText, String subtitleText) {
+        JPanel header = new JPanel(new BorderLayout(0, 4));
+        header.setOpaque(false);
+        JLabel title = new JLabel(titleText);
+        JLabel subtitle = new JLabel(subtitleText);
+        AppTheme.styleTitleLabel(title);
+        AppTheme.styleMutedLabel(subtitle);
+        header.add(title, BorderLayout.NORTH);
+        header.add(subtitle, BorderLayout.SOUTH);
+        return header;
+    }
+
+    private static JPanel tableToolbar(String titleText, String subtitleText, JPanel actions) {
+        JPanel toolbar = new JPanel(new BorderLayout(12, 0));
+        toolbar.setOpaque(false);
+        JPanel copy = new JPanel(new BorderLayout(0, 2));
+        copy.setOpaque(false);
+        JLabel title = new JLabel(titleText);
+        JLabel subtitle = new JLabel(subtitleText);
+        AppTheme.styleHeadingLabel(title);
+        AppTheme.styleMutedLabel(subtitle);
+        copy.add(title, BorderLayout.NORTH);
+        copy.add(subtitle, BorderLayout.SOUTH);
+        toolbar.add(copy, BorderLayout.WEST);
+        toolbar.add(actions, BorderLayout.EAST);
+        return toolbar;
+    }
+
+    private static JPanel metricCard(String labelText, JLabel value, String detailText, java.awt.Color accent) {
+        JPanel card = new JPanel(new BorderLayout(0, 4));
+        AppTheme.styleCard(card);
+        JLabel label = new JLabel(labelText);
+        label.setFont(AppTheme.FONT_SMALL.deriveFont(java.awt.Font.BOLD));
+        label.setForeground(accent);
+        JLabel detail = new JLabel(detailText);
+        AppTheme.styleMutedLabel(detail);
+        card.add(label, BorderLayout.NORTH);
+        card.add(value, BorderLayout.CENTER);
+        card.add(detail, BorderLayout.SOUTH);
+        return card;
+    }
+
+    private static JLabel metricValue(String text) {
+        JLabel value = new JLabel(text);
+        value.setFont(AppTheme.FONT_TITLE.deriveFont(28f));
+        value.setForeground(AppTheme.TEXT_PRIMARY);
+        return value;
+    }
+
     private void showError(String message) {
         JOptionPane.showMessageDialog(this, message, "Operation failed", JOptionPane.ERROR_MESSAGE);
     }
@@ -307,6 +399,15 @@ public class PharmacyBillingPanel extends JPanel {
         return new DefaultTableModel(columns, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
         };
+    }
+
+    private static Medication findMedication(java.util.List<Medication> inventory, String medicationName) {
+        for (Medication medication : inventory) {
+            if (medication.getName().equalsIgnoreCase(medicationName.trim())) {
+                return medication;
+            }
+        }
+        return null;
     }
 
     private record ViewData(java.util.List<Medication> inventory,
