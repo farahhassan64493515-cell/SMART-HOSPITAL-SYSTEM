@@ -21,7 +21,7 @@ import utility.PasswordHasher;
 import utility.SessionManager;
 import utility.Validator;
 
-public class AuthService { //user authentication or authorization
+public class AuthService implements IAuthService { //user authentication or authorization
     private final Repository<User, String> userRepository;
     private final Map<Role, UserFactory> factories;
 
@@ -47,6 +47,7 @@ public class AuthService { //user authentication or authorization
     @throws ValidationException if account trying to login to is decativated
     @throws UnauthorizedAccessException if invalid username, password, or role
     */
+    @Override
     public User login(String username,String password, Role selectedRole){
         if(Validator.isEmpty(username)){
             throw new ValidationException("Username cannot be null or empty");
@@ -73,6 +74,7 @@ public class AuthService { //user authentication or authorization
         throw new UnauthorizedAccessException("Invalid username, password, or role.");
     }
 
+    @Override
     public void logout(){
         SessionManager.logout();
     }
@@ -80,11 +82,9 @@ public class AuthService { //user authentication or authorization
     /**
     @throws ValidationException if null or empty or invalid name, username, password, or role
     @throws ValidationException if the entered username is a duplicate
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
     */
+    @Override
     public User registerNewUser(String name,String username, String password, Role role){
-        //only ADMIN has the authority to register new users
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         //validate inputs
         if(Validator.isEmpty(name)){
             throw new ValidationException("Name cannot be null or empty");
@@ -116,6 +116,7 @@ public class AuthService { //user authentication or authorization
         return u;
     }
 
+    @Override
     public void seedDefaultAdmin(){
         List<User> allUsers = userRepository.findAll();
         int adminCount=0;
@@ -154,24 +155,14 @@ public class AuthService { //user authentication or authorization
     }
 
     /**
-    @throws ValidationException if no user is currently logged in
     @throws ValidationException if entered ID or password is null or blank
     @throws ValidationException if entered password is less than 8 characters
     @throws EntityNotFoundException if no user exists with the entered ID
-    @throws UnauthorizedAccessException if the current user does not have access to change the password
     */
+    @Override
     public void changePassword(String userId,String newPassword){
         if(Validator.isEmpty(userId)||Validator.isEmpty(newPassword)){
             throw new ValidationException("Entered ID and Password cannot be null or empty.");
-        }
-
-        if(!SessionManager.isLoggedIn()){
-            throw new ValidationException("No user currently logged in.");
-        }
-
-        if(!(SessionManager.getCurrentUser().getId().equals(userId) 
-            || SessionManager.hasRole(Role.ADMIN))){ // not an admin and not the user whose password will be changed
-                throw new UnauthorizedAccessException("Current user does not have access to change the password.");
         }
 
         User u=userRepository.findById(userId);
@@ -189,14 +180,12 @@ public class AuthService { //user authentication or authorization
     }
 
     /**
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
     @throws ValidationException if entered ID is null or blank
     @throws ValidationException if logged-in admin is trying to deactivate his own account
     @throws EntityNotFoundException if no user exists with the entered ID
     */
+    @Override
     public void setUserActiveStatus(String id, boolean active){
-        //only ADMIN has the authority to register new users
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         if(Validator.isEmpty(id)){
             throw new ValidationException("Entered ID cannot be null or empty.");
         }
@@ -215,18 +204,15 @@ public class AuthService { //user authentication or authorization
         userRepository.save(u);
     }
 
-    /**
-    @throws UnauthorizedAccessException if the current user is not an ADMIN
-    */
+    @Override
     public List<User> getAllUsers(){
-        //only an Admin can list all system accounts.
-        SessionManager.requireRole(Role.ADMIN); //returns an exception if current user is not ADMIN
         return userRepository.findAll();
     }
 
     /**
     @throws ValidationException if entered role is null
     */
+    @Override
     public List<User> getActiveUsersByRole(Role role){
         if(!Validator.isValidRole(role)){
             throw new ValidationException("Role cannot be null.");

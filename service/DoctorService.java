@@ -9,18 +9,16 @@ import java.util.ArrayList;
 import java.util.List;
 import model.Department;
 import model.Doctor;
-import model.Role;
 import model.User;
 import model.WorkingHours;
 import repository.Repository;
-import utility.SessionManager;
 import utility.Validator;
 
-public class DoctorService {
+public class DoctorService implements IDoctorService {
     private final Repository<User, String> userRepository;
-    private final DepartmentService departmentService;
+    private final IDepartmentService departmentService;
 
-    public DoctorService(Repository<User, String> userRepository, DepartmentService departmentService){
+    public DoctorService(Repository<User, String> userRepository, IDepartmentService departmentService){
         if(userRepository==null){
             throw new ValidationException("User Repository cannot be null.");
         }
@@ -31,6 +29,7 @@ public class DoctorService {
         this.departmentService=departmentService;
     }
 
+    @Override
     public Doctor getDoctorById(String id){
         if(Validator.isEmpty(id)){
             throw new ValidationException("Doctor ID entered cannot be null or blank.");
@@ -43,6 +42,7 @@ public class DoctorService {
         return (Doctor)u;
     }
 
+    @Override
     public List<Doctor> getAllDoctors(){
         List<User> allUsers=userRepository.findAll();
         List<Doctor> allDoctors=new ArrayList<>();
@@ -54,6 +54,7 @@ public class DoctorService {
         return allDoctors;
     }
 
+    @Override
     public List<Doctor> getActiveDoctors(){
         List<Doctor> allDocs=getAllDoctors();
         List<Doctor> activeDocs=new ArrayList<>();
@@ -65,6 +66,7 @@ public class DoctorService {
         return activeDocs;
     }
 
+    @Override
     public List<Doctor> getDoctorsByDepartment(String depId){
         if(Validator.isEmpty(depId)){
             throw new ValidationException("Department ID entered cannot be null or blank.");
@@ -80,6 +82,7 @@ public class DoctorService {
     }
 
     //return doctor's schedule/working hours on a specific day
+    @Override
     public WorkingHours getSchedule(String id, LocalDate date){
         if (date == null) {
             throw new ValidationException("Date cannot be null.");
@@ -89,6 +92,7 @@ public class DoctorService {
         return d.getWorkingHours(day);
     }
 
+    @Override
     public List<LocalTime> getAvailableTimeSlots(String id, LocalDate date){
         Doctor d =getDoctorById(id);
         WorkingHours wh = getSchedule(id, date);
@@ -104,10 +108,8 @@ public class DoctorService {
         return slots;
     }
 
+    @Override
     public Doctor updateDoctorProfile(String id, String specialty, String deptId, int slotMins, double fee){
-        //only admin is allowed to update doctor profile
-        SessionManager.requireRole(Role.ADMIN); //return excpetion if currently logged-in user is not an admin
-        
         Doctor d = getDoctorById(id);
 
         Department dept = departmentService.getDepartmentById(deptId);
@@ -123,19 +125,16 @@ public class DoctorService {
         return d;
     }
 
+    @Override
     public Doctor setDoctorWorkingHours(String id, DayOfWeek day, LocalTime start, LocalTime end){
-        //only admin is allowed to set working hours
-        SessionManager.requireRole(Role.ADMIN); //return excpetion if currently logged-in user is not an admin
-        
         Doctor d = getDoctorById(id);
         d.setWorkingHours(day, start, end);
         userRepository.save(d);
         return d;
     }
 
+    @Override
     public Doctor removeDoctorWorkingDay(String id, DayOfWeek day){
-        //only admin is allowed to set working hours
-        SessionManager.requireRole(Role.ADMIN); //return excpetion if currently logged-in user is not an admin
         Doctor d = getDoctorById(id);
         d.removeWorkingDay(day);
         userRepository.save(d);
