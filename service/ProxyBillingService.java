@@ -41,7 +41,9 @@ public class ProxyBillingService implements IBillingService {
         requireBillingRole(); return delegate.findById(invoiceId);
     }
     @Override public List<Invoice> findByPatient(String patientId) {
-        requireBillingRole(); return delegate.findByPatient(patientId);
+        // Reception needs read-only invoice access for the patient profile; billing mutations remain restricted.
+        SessionManager.requireRole(Role.ADMIN, Role.ACCOUNTANT, Role.RECEPTIONIST);
+        return delegate.findByPatient(patientId);
     }
     @Override public List<Invoice> getAllInvoices() {
         requireBillingRole(); return delegate.getAllInvoices();

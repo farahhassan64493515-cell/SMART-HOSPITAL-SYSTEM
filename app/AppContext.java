@@ -114,7 +114,7 @@ public class AppContext {
                 medicalRecordRepository,
                 prescriptionRepository,
                 appointmentService, // Member 2's AppointmentCompletionHandler
-                null  // Wire Member 4's PrescriptionHandOffHandler adapter once merged
+                pharmacy // Member 4 receives each saved prescription after consultation completion
         );
         consultationService.addListener(billing);
 
