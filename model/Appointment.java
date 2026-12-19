@@ -166,6 +166,7 @@ public class Appointment implements Identifiable<String>, Serializable {
         }
 
         //private: outside code cannot force a state, it must use the transitions
+        // don't want to change the state form outside like app.completed()
         private Builder state(AppointmentState state) {
             this.state = state;
             return this;

@@ -5,6 +5,7 @@ package model;
 public class BookedState implements AppointmentState {
 
     @Override
+    // Override means it's allowed. To either cancel check-in or mark no-show if the appointment is booked 
     public AppointmentStatus getStatus() {
         return AppointmentStatus.BOOKED;
     }

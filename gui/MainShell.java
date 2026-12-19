@@ -99,8 +99,12 @@ public class MainShell extends javax.swing.JFrame {
             case ADMIN:
                 addNavButton("Users", () -> showScreen(new UsersScreen(context, loggedInUser), "Users"));
                 addNavButton("Departments", () -> showScreen(new DepartmentScreen(context), "Departments"));
-                addNavButton("Doctors & Schedules", () -> showScreen(new DoctorsScreen(context, loggedInUser), "Doctors & Schedules"));
-                addNavButton("Reports", () -> showScreen(new ReportsScreen(context,loggedInUser), "Reports"));
+                addNavButton("Doctors & Schedules", () -> showScreen(
+                        new DoctorsScreen(context, loggedInUser), "Doctors & Schedules"));
+                addNavButton("Pharmacy & Billing", () -> showScreen(
+                        new PharmacyBillingPanel(context, loggedInUser), "Pharmacy & Billing"));
+                addNavButton("Reports", () -> showScreen(
+                        new ReportsScreen(context, loggedInUser), "Reports"));
                 break;
 
             case RECEPTIONIST:
@@ -116,13 +120,13 @@ public class MainShell extends javax.swing.JFrame {
                 break;
 
             case PHARMACIST:
-                addNavButton("Prescriptions", () -> showScreen(new JPanel(), "Prescriptions"));
-                addNavButton("Inventory", () -> showScreen(new JPanel(), "Inventory"));
+                addNavButton("Pharmacy", () -> showScreen(
+                        new PharmacyBillingPanel(context, loggedInUser), "Pharmacy"));
                 break;
 
             case ACCOUNTANT:
-                addNavButton("Invoices", () -> showScreen(new JPanel(), "Invoices"));
-                addNavButton("Payments", () -> showScreen(new JPanel(), "Payments"));
+                addNavButton("Billing", () -> showScreen(
+                        new PharmacyBillingPanel(context, loggedInUser), "Billing"));
                 addNavButton("Financial Reports", () -> showScreen(new JPanel(), "Financial Reports"));
                 break;
         }
