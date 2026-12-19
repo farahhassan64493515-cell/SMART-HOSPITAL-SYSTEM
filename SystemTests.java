@@ -64,7 +64,7 @@ public class SystemTests {
         });
 
         // ==================== DOC (2 cases) ====================
-        Department card = ctx.getDepartmentService().createDepartment("Cardiology", "Heart care");
+        Department card = ctx.getDepartmentService().createDepartment("TestCardiology", "Heart care");
 
         test("DOC-01", "Doctor profile saved with working hours", () -> {
             Doctor doc = ctx.getDoctorService().updateDoctorProfile(
