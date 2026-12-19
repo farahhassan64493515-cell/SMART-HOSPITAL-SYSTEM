@@ -281,7 +281,18 @@ public class ReportsScreen extends JPanel {
                     tableModel.setColumnIdentifiers(new String[]{
                         "ID", "Patient", "Doctor", "Date", "Time", "Status"
                     });
-                    // TODO: Add AppointmentService logic here
+                    for (model.Appointment a : context.getAppointmentService().getAllAppointments()) {
+                        total++;
+                        if (a.occupiesSlot()) active++; else inactive++;   // cancelled / no-show = inactive
+                        tableModel.addRow(new Object[]{
+                            a.getAppointmentId(),
+                            FrontDeskStats.patientName(context, a.getPatientId()),
+                            "Dr. " + FrontDeskStats.doctorName(context, a.getDoctorId()),
+                            a.getAppointmentDate(),
+                            a.getStartTime() + " - " + a.getEndTime(),
+                            a.getStatus()
+                        });
+                    }
                     
                     break;
 

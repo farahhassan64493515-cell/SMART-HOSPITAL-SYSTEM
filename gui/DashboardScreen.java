@@ -34,6 +34,11 @@ public class DashboardScreen extends javax.swing.JPanel implements QueueListener
     private JLabel completedConsultsNumLbl;
     private JTextArea recentActivityArea;
     private int completedConsultationsCount = 0;
+    // Member 2 — Front Desk widgets
+    private JLabel patientsNumLbl;
+    private JLabel todayApptsNumLbl;
+    private JLabel cancellationsNumLbl;
+    private javax.swing.JTable todayScheduleTable;
 
     public DashboardScreen(AppContext context, User loggedInUser) {
         initComponents();
@@ -74,13 +79,20 @@ public class DashboardScreen extends javax.swing.JPanel implements QueueListener
      */
     private void initClinicalFlowSection() {
         // Expand stats grid to fit the 2 new clinical flow cards alongside the existing 3
-        statsPanel.setLayout(new GridLayout(1, 5, 16, 16));
+        statsPanel.setLayout(new GridLayout(2, 4, 16, 16));
 
         waitingQueueNumLbl = new JLabel("0", SwingConstants.CENTER);
         statsPanel.add(buildStatCard("Waiting Queue", waitingQueueNumLbl));
 
         completedConsultsNumLbl = new JLabel("0", SwingConstants.CENTER);
         statsPanel.add(buildStatCard("Completed Visits", completedConsultsNumLbl));
+        // Member 2 — Front Desk cards
+        patientsNumLbl = new JLabel("0", SwingConstants.CENTER);
+        statsPanel.add(buildStatCard("Registered Patients", patientsNumLbl));
+        todayApptsNumLbl = new JLabel("0", SwingConstants.CENTER);
+        statsPanel.add(buildStatCard("Today's Appointments", todayApptsNumLbl));
+        cancellationsNumLbl = new JLabel("0", SwingConstants.CENTER);
+        statsPanel.add(buildStatCard("Cancellations Today", cancellationsNumLbl));
 
         // Recent Activity feed placed beneath the stats row
         recentActivityArea = new JTextArea(6, 40);
@@ -107,7 +119,18 @@ public class DashboardScreen extends javax.swing.JPanel implements QueueListener
         JPanel center = new JPanel(new BorderLayout());
         center.setBackground(AppTheme.BG_MAIN);
         center.setBorder(BorderFactory.createEmptyBorder(0, 12, 12, 12));
-        center.add(activityPanel, BorderLayout.CENTER);
+        // Member 2 — Today's Schedule table above Member 3's activity feed
+        todayScheduleTable = new javax.swing.JTable();
+        AppTheme.styleTable(todayScheduleTable);
+        JPanel schedulePanel = new JPanel(new BorderLayout(4, 4));
+        schedulePanel.setBackground(AppTheme.BG_MAIN);
+        schedulePanel.setBorder(BorderFactory.createTitledBorder("Today's Schedule"));
+        schedulePanel.add(new JScrollPane(todayScheduleTable), BorderLayout.CENTER);
+        JPanel lists = new JPanel(new GridLayout(2, 1, 12, 12));
+        lists.setOpaque(false);
+        lists.add(schedulePanel);
+        lists.add(activityPanel);
+        center.add(lists, BorderLayout.CENTER);
 
         add(top, BorderLayout.NORTH);
         add(center, BorderLayout.CENTER);
@@ -156,6 +179,11 @@ public class DashboardScreen extends javax.swing.JPanel implements QueueListener
         if (context.getQueueService() != null) {
             waitingQueueNumLbl.setText(String.valueOf(context.getQueueService().getWaitingQueue().size()));
         }
+        // Member 2 — Front Desk numbers
+        patientsNumLbl.setText(String.valueOf(FrontDeskStats.registeredPatientsCount(context)));
+        todayApptsNumLbl.setText(String.valueOf(FrontDeskStats.todaysAppointmentsCount(context)));
+        cancellationsNumLbl.setText(String.valueOf(FrontDeskStats.todaysCancellationsCount(context)));
+        todayScheduleTable.setModel(FrontDeskStats.todaysScheduleModel(context));
     }
 
     private void wireClinicalObservers() {
