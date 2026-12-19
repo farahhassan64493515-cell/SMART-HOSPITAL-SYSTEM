@@ -1,338 +1,337 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net">
-  <diagram id="Book_Appointment_Sequence" name="Book Appointment Sequence">
-    <mxGraphModel dx="1795" dy="653" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=top;" value="&lt;b style=&quot;font-size:18px&quot;&gt;Sequence Diagram: Book Appointment&lt;/b&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="50" width="900" x="20" as="geometry" />
-        </mxCell>
-        <mxCell id="c4" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="20" width="20" x="70" y="58" as="geometry" />
-        </mxCell>
-        <mxCell id="c5" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="78" as="sourcePoint" />
-            <mxPoint x="80" y="100" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c6" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="64" y="86" as="sourcePoint" />
-            <mxPoint x="96" y="86" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c7" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="100" as="sourcePoint" />
-            <mxPoint x="68" y="116" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c8" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="100" as="sourcePoint" />
-            <mxPoint x="92" y="116" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=center;" value="&lt;b&gt;Receptionist&lt;/b&gt;" vertex="1">
-          <mxGeometry height="20" width="100" x="30" y="116" as="geometry" />
-        </mxCell>
-        <mxCell id="c10" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="138" as="sourcePoint" />
-            <mxPoint x="80" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":AppointmentPanel" vertex="1">
-          <mxGeometry height="50" width="190" x="205" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c12" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="300" y="125" as="sourcePoint" />
-            <mxPoint x="300" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":AppointmentService" vertex="1">
-          <mxGeometry height="50" width="190" x="505" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c14" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="600" y="125" as="sourcePoint" />
-            <mxPoint x="600" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":PatientService" vertex="1">
-          <mxGeometry height="50" width="190" x="765" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c16" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="860" y="125" as="sourcePoint" />
-            <mxPoint x="860" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":DoctorService&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;(Member 1)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="190" x="985" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c18" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1080" y="125" as="sourcePoint" />
-            <mxPoint x="1080" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Repository&amp;lt;Appointment, String&amp;gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;(Member 1 &amp;#8212; FileRepository)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="190" x="1215" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c20" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1310" y="125" as="sourcePoint" />
-            <mxPoint x="1310" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Appointment.Builder" vertex="1">
-          <mxGeometry height="50" width="190" x="1445" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="c22" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1540" y="125" as="sourcePoint" />
-            <mxPoint x="1540" y="1300" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c23" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=middle;fontStyle=3;" value="1) Show free slots" vertex="1">
-          <mxGeometry height="20" width="200" x="110" y="150" as="geometry" />
-        </mxCell>
-        <mxCell id="c24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="295" width="12" x="294" y="190" as="geometry" />
-        </mxCell>
-        <mxCell id="c25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="225" width="12" x="594" y="230" as="geometry" />
-        </mxCell>
-        <mxCell id="c26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1074" y="270" as="geometry" />
-        </mxCell>
-        <mxCell id="c27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1304" y="330" as="geometry" />
-        </mxCell>
-        <mxCell id="c28" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="select patient, doctor, date&lt;br&gt;click &amp;quot;Show Free Slots&amp;quot;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="195" as="sourcePoint" />
-            <mxPoint x="294" y="195" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c29" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getFreeSlots(doctorId, date)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="306" y="235" as="sourcePoint" />
-            <mxPoint x="594" y="235" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c30" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getAvailableTimeSlots(doctorId, date)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="275" as="sourcePoint" />
-            <mxPoint x="1074" y="275" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c31" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="workingSlots: List&amp;lt;LocalTime&amp;gt;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1074" y="305" as="sourcePoint" />
-            <mxPoint x="606" y="305" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c32" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="findAll()">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="335" as="sourcePoint" />
-            <mxPoint x="1304" y="335" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c33" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointments">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1304" y="365" as="sourcePoint" />
-            <mxPoint x="606" y="365" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c34" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="remove past + occupied slots&lt;br&gt;(isDoctorBusy / overlaps)">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="650" y="390" />
-              <mxPoint x="650" y="420" />
-            </Array>
-            <mxPoint x="606" y="390" as="sourcePoint" />
-            <mxPoint x="612" y="420" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c35" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="freeSlots: List&amp;lt;LocalTime&amp;gt;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="594" y="450" as="sourcePoint" />
-            <mxPoint x="306" y="450" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c36" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="show free slots list">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="294" y="480" as="sourcePoint" />
-            <mxPoint x="80" y="480" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c37" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=middle;fontStyle=3;" value="2) Book the selected slot" vertex="1">
-          <mxGeometry height="20" width="220" x="110" y="525" as="geometry" />
-        </mxCell>
-        <mxCell id="c38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="700" width="12" x="294" y="565" as="geometry" />
-        </mxCell>
-        <mxCell id="c39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="620" width="12" x="594" y="615" as="geometry" />
-        </mxCell>
-        <mxCell id="c40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="854" y="655" as="geometry" />
-        </mxCell>
-        <mxCell id="c41" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1074" y="715" as="geometry" />
-        </mxCell>
-        <mxCell id="c42" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="select slot&lt;br&gt;click &amp;quot;Book Selected Slot&amp;quot;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="570" as="sourcePoint" />
-            <mxPoint x="294" y="570" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c43" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="bookAppointment(patientId,&lt;br&gt;doctorId, date, startTime)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="306" y="620" as="sourcePoint" />
-            <mxPoint x="594" y="620" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c44" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="patientExists(patientId)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="660" as="sourcePoint" />
-            <mxPoint x="854" y="660" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c45" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="true / false">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="854" y="690" as="sourcePoint" />
-            <mxPoint x="606" y="690" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c46" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getDoctorById(doctorId)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="720" as="sourcePoint" />
-            <mxPoint x="1074" y="720" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c47" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="doctor (must be active)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1074" y="750" as="sourcePoint" />
-            <mxPoint x="606" y="750" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c48" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="validateSlot(doctor, patientId, date, time)">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="650" y="770" />
-              <mxPoint x="650" y="792" />
-            </Array>
-            <mxPoint x="606" y="770" as="sourcePoint" />
-            <mxPoint x="612" y="792" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="113" width="12" x="600" y="792" as="geometry" />
-        </mxCell>
-        <mxCell id="c50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1074" y="805" as="geometry" />
-        </mxCell>
-        <mxCell id="c51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1304" y="865" as="geometry" />
-        </mxCell>
-        <mxCell id="c52" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getAvailableTimeSlots(doctorId, date)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="810" as="sourcePoint" />
-            <mxPoint x="1074" y="810" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c53" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="workingSlots  [time must be in this list]">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1074" y="840" as="sourcePoint" />
-            <mxPoint x="612" y="840" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c54" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="findAll()">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="870" as="sourcePoint" />
-            <mxPoint x="1304" y="870" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c55" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointments  [slot free? patient free?]">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1304" y="900" as="sourcePoint" />
-            <mxPoint x="612" y="900" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c59" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="generate ID &amp;quot;A-1xx&amp;quot;&lt;br&gt;(IdGenerator)">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="650" y="965" />
-              <mxPoint x="650" y="991" />
-            </Array>
-            <mxPoint x="606" y="965" as="sourcePoint" />
-            <mxPoint x="612" y="991" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1534" y="1015" as="geometry" />
-        </mxCell>
-        <mxCell id="c61" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="1304" y="1070" as="geometry" />
-        </mxCell>
-        <mxCell id="c62" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="new Builder()...build()">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="1020" as="sourcePoint" />
-            <mxPoint x="1534" y="1020" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c63" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointment  [state = BOOKED]">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1534" y="1050" as="sourcePoint" />
-            <mxPoint x="606" y="1050" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c64" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="save(appointment)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="606" y="1075" as="sourcePoint" />
-            <mxPoint x="1304" y="1075" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c65" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointment">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="594" y="1105" as="sourcePoint" />
-            <mxPoint x="306" y="1105" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c66" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="message &amp;quot;Booked A-101 ... at 09:00&amp;quot;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="294" y="1130" as="sourcePoint" />
-            <mxPoint x="80" y="1130" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c67" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="30" y="1150" as="sourcePoint" />
-            <mxPoint x="1670" y="1150" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c68" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;labelBackgroundColor=#ffffff;" value="[patient missing / doctor inactive / outside working hours / slot already booked / patient busy / time in the past]" vertex="1">
-          <mxGeometry height="20" width="700" x="90" y="1153" as="geometry" />
-        </mxCell>
-        <mxCell id="c69" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="throw ValidationException(message)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="594" y="1210" as="sourcePoint" />
-            <mxPoint x="306" y="1210" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c70" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="error dialog with the message">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="294" y="1255" as="sourcePoint" />
-            <mxPoint x="80" y="1255" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+<mxfile host="65bd71144e">
+    <diagram id="Book_Appointment_Sequence" name="Book Appointment Sequence">
+        <mxGraphModel dx="2667" dy="1358" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=top;" value="&lt;b style=&quot;font-size:18px&quot;&gt;Sequence Diagram: Book Appointment&lt;/b&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="50" width="900" x="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="c4" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="20" width="20" x="70" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="c5" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="78" as="sourcePoint"/>
+                        <mxPoint x="80" y="100" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c6" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="64" y="86" as="sourcePoint"/>
+                        <mxPoint x="96" y="86" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c7" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="100" as="sourcePoint"/>
+                        <mxPoint x="68" y="116" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c8" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#000000;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="100" as="sourcePoint"/>
+                        <mxPoint x="92" y="116" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=center;" value="&lt;b&gt;Receptionist&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="20" width="100" x="30" y="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="c10" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="138" as="sourcePoint"/>
+                        <mxPoint x="80" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":AppointmentPanel" vertex="1">
+                    <mxGeometry height="50" width="190" x="205" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c12" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="300" y="125" as="sourcePoint"/>
+                        <mxPoint x="300" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":AppointmentService" vertex="1">
+                    <mxGeometry height="50" width="190" x="505" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c14" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="600" y="125" as="sourcePoint"/>
+                        <mxPoint x="600" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":PatientService" vertex="1">
+                    <mxGeometry height="50" width="190" x="765" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c16" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="860" y="125" as="sourcePoint"/>
+                        <mxPoint x="860" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":DoctorService&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;(Member 1)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="50" width="190" x="985" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c18" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1080" y="125" as="sourcePoint"/>
+                        <mxPoint x="1080" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#888888;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Repository&amp;lt;Appointment, String&amp;gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;(Member 1 &amp;#8212; FileRepository)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="50" width="190" x="1215" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c20" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="125" as="sourcePoint"/>
+                        <mxPoint x="1310" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Appointment.Builder" vertex="1">
+                    <mxGeometry height="50" width="190" x="1445" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="c22" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#999999;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1540" y="125" as="sourcePoint"/>
+                        <mxPoint x="1540" y="1300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c23" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=middle;fontStyle=3;" value="1) Show free slots" vertex="1">
+                    <mxGeometry height="20" width="200" x="110" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="c24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="295" width="12" x="294" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="c25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="225" width="12" x="594" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="c26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1074" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="c27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1304" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="c28" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="select patient, doctor, date&lt;br&gt;click &amp;quot;Show Free Slots&amp;quot;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="195" as="sourcePoint"/>
+                        <mxPoint x="294" y="195" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c29" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getFreeSlots(doctorId, date)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="306" y="235" as="sourcePoint"/>
+                        <mxPoint x="594" y="235" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c30" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getAvailableTimeSlots(doctorId, date)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="275" as="sourcePoint"/>
+                        <mxPoint x="1074" y="275" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c31" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="workingSlots: List&amp;lt;LocalTime&amp;gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1074" y="305" as="sourcePoint"/>
+                        <mxPoint x="606" y="305" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c32" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="findAll()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="335" as="sourcePoint"/>
+                        <mxPoint x="1304" y="335" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c33" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointments">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1304" y="365" as="sourcePoint"/>
+                        <mxPoint x="606" y="365" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c34" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="remove past + occupied slots&lt;br&gt;(isDoctorBusy / overlaps)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="650" y="390"/>
+                            <mxPoint x="650" y="420"/>
+                        </Array>
+                        <mxPoint x="606" y="390" as="sourcePoint"/>
+                        <mxPoint x="612" y="420" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c35" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="freeSlots: List&amp;lt;LocalTime&amp;gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="594" y="450" as="sourcePoint"/>
+                        <mxPoint x="306" y="450" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c36" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="show free slots list">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="294" y="480" as="sourcePoint"/>
+                        <mxPoint x="80" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c37" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;verticalAlign=middle;fontStyle=3;" value="2) Book the selected slot" vertex="1">
+                    <mxGeometry height="20" width="220" x="110" y="525" as="geometry"/>
+                </mxCell>
+                <mxCell id="c38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="700" width="12" x="294" y="565" as="geometry"/>
+                </mxCell>
+                <mxCell id="c39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="620" width="12" x="594" y="615" as="geometry"/>
+                </mxCell>
+                <mxCell id="c40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="854" y="655" as="geometry"/>
+                </mxCell>
+                <mxCell id="c41" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1074" y="715" as="geometry"/>
+                </mxCell>
+                <mxCell id="c42" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="select slot&lt;br&gt;click &amp;quot;Book Selected Slot&amp;quot;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="80" y="570" as="sourcePoint"/>
+                        <mxPoint x="294" y="570" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c43" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="bookAppointment(patientId,&lt;br&gt;doctorId, date, startTime)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="306" y="620" as="sourcePoint"/>
+                        <mxPoint x="594" y="620" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c44" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="patientExists(patientId)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="660" as="sourcePoint"/>
+                        <mxPoint x="854" y="660" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c45" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="true / false">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="854" y="690" as="sourcePoint"/>
+                        <mxPoint x="606" y="690" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c46" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getDoctorById(doctorId)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="720" as="sourcePoint"/>
+                        <mxPoint x="1074" y="720" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c47" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="doctor (must be active)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1074" y="750" as="sourcePoint"/>
+                        <mxPoint x="606" y="750" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c48" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="validateSlot(doctor, patientId, date, time)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="650" y="770"/>
+                            <mxPoint x="650" y="792"/>
+                        </Array>
+                        <mxPoint x="606" y="770" as="sourcePoint"/>
+                        <mxPoint x="612" y="792" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="113" width="12" x="600" y="792" as="geometry"/>
+                </mxCell>
+                <mxCell id="c50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1074" y="805" as="geometry"/>
+                </mxCell>
+                <mxCell id="c51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1304" y="865" as="geometry"/>
+                </mxCell>
+                <mxCell id="c52" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="getAvailableTimeSlots(doctorId, date)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="612" y="810" as="sourcePoint"/>
+                        <mxPoint x="1074" y="810" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c53" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="workingSlots  [time must be in this list]">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1074" y="840" as="sourcePoint"/>
+                        <mxPoint x="612" y="840" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c54" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="findAll()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="612" y="870" as="sourcePoint"/>
+                        <mxPoint x="1304" y="870" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c55" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointments  [slot free? patient free?]">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1304" y="900" as="sourcePoint"/>
+                        <mxPoint x="612" y="900" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c59" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;" value="generate ID &amp;quot;A-1xx&amp;quot;&lt;br&gt;(IdGenerator)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="650" y="965"/>
+                            <mxPoint x="650" y="991"/>
+                        </Array>
+                        <mxPoint x="606" y="965" as="sourcePoint"/>
+                        <mxPoint x="612" y="991" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1534" y="1015" as="geometry"/>
+                </mxCell>
+                <mxCell id="c61" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="40" width="12" x="1304" y="1070" as="geometry"/>
+                </mxCell>
+                <mxCell id="c62" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="new Builder()...build()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="1020" as="sourcePoint"/>
+                        <mxPoint x="1534" y="1020" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c63" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointment  [state = BOOKED]">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1534" y="1050" as="sourcePoint"/>
+                        <mxPoint x="606" y="1050" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c64" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="save(appointment)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="606" y="1075" as="sourcePoint"/>
+                        <mxPoint x="1304" y="1075" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c65" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="appointment">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="594" y="1105" as="sourcePoint"/>
+                        <mxPoint x="306" y="1105" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c66" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="message &amp;quot;Booked A-101 ... at 09:00&amp;quot;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="294" y="1130" as="sourcePoint"/>
+                        <mxPoint x="80" y="1130" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c67" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="30" y="1150" as="sourcePoint"/>
+                        <mxPoint x="1670" y="1150" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c68" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#000000;align=left;labelBackgroundColor=#ffffff;" value="[patient missing / doctor inactive / outside working hours / slot already booked / patient busy / time in the past]" vertex="1">
+                    <mxGeometry height="20" width="700" x="90" y="1153" as="geometry"/>
+                </mxCell>
+                <mxCell id="c69" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="throw ValidationException(message)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="594" y="1210" as="sourcePoint"/>
+                        <mxPoint x="306" y="1210" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c70" edge="1" parent="1" style="html=1;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=#ffffff;" value="error dialog with the message">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="294" y="1255" as="sourcePoint"/>
+                        <mxPoint x="80" y="1255" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>

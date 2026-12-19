@@ -313,7 +313,7 @@ public class ReportsScreen extends JPanel {
                     break;
 
             }
-// Re-attach sorter cleanly after column changes
+            // Re-attach sorter cleanly after column changes
             sorter = new TableRowSorter<>(tableModel);
             reportTable.setRowSorter(sorter);
             applyFilter();
