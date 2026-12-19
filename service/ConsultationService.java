@@ -184,4 +184,7 @@ public class ConsultationService {
             return prescription;
         }
     }
+    public List<MedicalRecord> getAllRecords() {
+            return recordRepository.findAll();
+        }
 }

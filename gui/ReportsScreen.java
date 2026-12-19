@@ -22,6 +22,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.Department;
 import model.Doctor;
+import model.MedicalRecord;
 import model.User;
 
 public class ReportsScreen extends JPanel {
@@ -71,13 +72,14 @@ public class ReportsScreen extends JPanel {
         typeLbl.setForeground(AppTheme.TEXT_PRIMARY);
 
         reportTypeCmb = new JComboBox<>(new String[]{
-            "Doctors by Department",
-            "Users Summary",
-            "Departments Overview",
-            "Appointments Summary",
-            "Low-Stock Medication",
-            "Revenue Report"
-        });
+                    "Doctors by Department",
+                    "Users Summary",
+                    "Departments Overview",
+                    "Consultations Summary",
+                    "Appointments Summary",
+                    "Low-Stock Medication",
+                    "Revenue Report"
+                });
         reportTypeCmb.setFont(AppTheme.FONT_BODY);
         reportTypeCmb.setForeground(AppTheme.TEXT_PRIMARY);
         reportTypeCmb.setBackground(Color.WHITE);
@@ -255,7 +257,26 @@ public class ReportsScreen extends JPanel {
                         });
                     }
                     break;
-
+                case "Consultations Summary":
+                    tableModel.setColumnIdentifiers(new String[]{
+                        "Record ID", "Patient ID", "Doctor ID", "Diagnosis", "Visit Date"
+                    });
+                    if (context != null && context.getConsultationService() != null) {
+                        List<MedicalRecord> records = context.getConsultationService().getAllRecords();
+                        for (MedicalRecord rec : records) {
+                            total++;
+                            tableModel.addRow(new Object[]{
+                                rec.getId(),
+                                rec.getPatientId(),
+                                rec.getDoctorId(),
+                                rec.getDiagnosis(),
+                                rec.getVisitDate() != null ? rec.getVisitDate().toLocalDate() : "-"
+                            });
+                        }
+                    }
+                    activeLbl.setText("Active: -");
+                    inactiveLbl.setText("Inactive: -");
+                    break;
                 case "Appointments Summary":
                     tableModel.setColumnIdentifiers(new String[]{
                         "ID", "Patient", "Doctor", "Date", "Time", "Status"
@@ -279,16 +300,18 @@ public class ReportsScreen extends JPanel {
                     // TODO: Add Billing/InvoiceService logic here
                     
                     break;
-            }
 
-            // Re-attach sorter cleanly after column changes
+            }
+// Re-attach sorter cleanly after column changes
             sorter = new TableRowSorter<>(tableModel);
             reportTable.setRowSorter(sorter);
             applyFilter();
 
             totalLbl.setText("Total: " + total);
-            activeLbl.setText("Active: " + active);
-            inactiveLbl.setText("Inactive: " + inactive);
+            if (!"Consultations Summary".equals(selected)) {
+                activeLbl.setText("Active: " + active);
+                inactiveLbl.setText("Inactive: " + inactive);
+            }
 
         } catch (UnauthorizedAccessException e) {
             JOptionPane.showMessageDialog(
