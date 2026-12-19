@@ -109,7 +109,8 @@ public class ClinicalFlowFrame extends JFrame implements QueueListener, Consulta
                 new StrategyOption(new AgeBasedStrategy())
         });
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // This frame is opened from MainShell; closing it must not exit the whole application.
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1180, 760);
         setLocationRelativeTo(null);
 

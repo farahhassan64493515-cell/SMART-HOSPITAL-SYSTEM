@@ -28,6 +28,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import model.Appointment;
 import model.Doctor;
+import model.Invoice;
 import model.MedicalRecord;
 import model.Patient;
 import service.IAppointmentService;
@@ -294,14 +295,17 @@ public class PatientPanel extends JPanel {
         }
         tabs.addTab("Medical History", tableScroll(historyModel));
 
-        // Invoices tab: Member 4 will plug in InvoiceService.findByPatient(patientId)
-        JPanel invoices = new JPanel(new BorderLayout());
-        invoices.setBackground(AppTheme.BG_CARD);
-        JLabel soon = new JLabel("Invoices will appear here once the Billing module is merged.",
-                JLabel.CENTER);
-        AppTheme.styleMutedLabel(soon);
-        invoices.add(soon, BorderLayout.CENTER);
-        tabs.addTab("Invoices", invoices);
+        // Invoices tab: read-only view supplied by Member 4's BillingService.
+        DefaultTableModel invoiceModel = readOnlyModel("Invoice", "Created", "Total", "Paid", "Balance", "Status");
+        try {
+            for (Invoice invoice : context.getBillingService().findByPatient(p.getPatientId())) {
+                invoiceModel.addRow(new Object[]{invoice.getId(), invoice.getCreatedAt().toLocalDate(),
+                    invoice.getTotal(), invoice.getAmountPaid(), invoice.getBalance(), invoice.getPaymentStatus()});
+            }
+        } catch (RuntimeException ex) {
+            invoiceModel.addRow(new Object[]{"-", "-", "-", "-", "-", "Invoices unavailable: " + ex.getMessage()});
+        }
+        tabs.addTab("Invoices", tableScroll(invoiceModel));
 
         JPanel content = new JPanel(new BorderLayout(0, AppTheme.PADDING_SMALL));
         content.setBackground(AppTheme.BG_MAIN);

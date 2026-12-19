@@ -90,6 +90,13 @@ public class MainShell extends javax.swing.JFrame {
         navPanel.add(btn);
     }
 
+    /** Opens the shared queue-and-consultation workflow without closing the main shell. */
+    private void openClinicalFlow() {
+        ClinicalFlowFrame clinicalFlow = new ClinicalFlowFrame(
+                context.getQueueService(), context.getConsultationService());
+        clinicalFlow.setVisible(true);
+    }
+
     private void buildNavigation() {
         navPanel.removeAll();
         // Available to all roles
@@ -101,6 +108,9 @@ public class MainShell extends javax.swing.JFrame {
                 addNavButton("Departments", () -> showScreen(new DepartmentScreen(context), "Departments"));
                 addNavButton("Doctors & Schedules", () -> showScreen(
                         new DoctorsScreen(context, loggedInUser), "Doctors & Schedules"));
+                addNavButton("Patients", () -> showScreen(new PatientPanel(context), "Patients"));
+                addNavButton("Appointments", () -> showScreen(new AppointmentPanel(context), "Appointments"));
+                addNavButton("Clinical Flow", this::openClinicalFlow);
                 addNavButton("Pharmacy & Billing", () -> showScreen(
                         new PharmacyBillingPanel(context, loggedInUser), "Pharmacy & Billing"));
                 addNavButton("Reports", () -> showScreen(
@@ -110,12 +120,11 @@ public class MainShell extends javax.swing.JFrame {
             case RECEPTIONIST:
                 addNavButton("Patients", () -> showScreen(new PatientPanel(context), "Patients"));
                 addNavButton("Appointments", () -> showScreen(new AppointmentPanel(context), "Appointments"));
-                addNavButton("Queue", () -> showScreen(new JPanel(), "Queue"));
+                addNavButton("Queue & Check-In", this::openClinicalFlow);
                 break;
 
             case DOCTOR:
-                addNavButton("Queue", () -> showScreen(new JPanel(), "Queue"));
-                addNavButton("Consultations", () -> showScreen(new JPanel(), "Consultations"));
+                addNavButton("Queue & Consultations", this::openClinicalFlow);
                 addNavButton("My Schedule", () -> showScreen(new JPanel(), "My Schedule"));
                 break;
 
@@ -224,7 +233,7 @@ public class MainShell extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(brandlbl, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
-                .addComponent(navPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(navPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(userinfolbl)
                 .addGap(18, 18, 18)
