@@ -325,6 +325,246 @@
                 <mxCell id="O8BHqtcPa3sqCoQf7y4u-68" parent="O8BHqtcPa3sqCoQf7y4u-67" style="text;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ createUser(...) : User&lt;/div&gt;&lt;div&gt;+ getIdPrefix() : String&lt;/div&gt;" vertex="1">
                     <mxGeometry height="56" width="330" y="26" as="geometry" />
                 </mxCell>
+                <mxCell id="M4-band" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4fbf4;strokeColor=#c3e6cb;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;opacity=45;" value="PHARMACY &amp; BILLING (MEMBER 4)" vertex="1">
+                    <mxGeometry height="980" width="4600" x="120" y="1940" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-pharmacy" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#fff2cc;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#d6b656;" value="&lt;div&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;IPharmacyService&lt;/b&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="240" width="440" x="160" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-pharmacy-body" parent="M4-iface-pharmacy" style="text;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ addMedication(...) : Medication&lt;/div&gt;&lt;div&gt;+ getInventory() : List&amp;lt;Medication&amp;gt;&lt;/div&gt;&lt;div&gt;+ getLowStockMedication() : List&amp;lt;Medication&amp;gt;&lt;/div&gt;&lt;div&gt;+ addStock(id, quantity) : Medication&lt;/div&gt;&lt;div&gt;+ getPendingPrescriptions() : List&amp;lt;Prescription&amp;gt;&lt;/div&gt;&lt;div&gt;+ dispensePrescription(id, quantity) : DispenseRecord&lt;/div&gt;&lt;div&gt;+ rejectPrescription(id, quantity) : DispenseRecord&lt;/div&gt;&lt;div&gt;+ getDispenseHistory() : List&amp;lt;DispenseRecord&amp;gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="200" width="440" y="40" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-pharmacy" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="PharmacyService" vertex="1">
+                    <mxGeometry height="330" width="500" x="660" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-pharmacy-fields" parent="M4-svc-pharmacy" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- medicationRepository : Repository&amp;lt;Medication, String&amp;gt;&lt;/div&gt;&lt;div&gt;- prescriptionRepository : Repository&amp;lt;Prescription, String&amp;gt;&lt;/div&gt;&lt;div&gt;- dispenseRepository : Repository&amp;lt;DispenseRecord, String&amp;gt;&lt;/div&gt;&lt;div&gt;- medicationChargeHandler : MedicationChargeHandler&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="92" width="500" y="30" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-pharmacy-div" parent="M4-svc-pharmacy" style="line;strokeWidth=1;fillColor=#ffe6cc;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="500" y="122" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-pharmacy-methods" parent="M4-svc-pharmacy" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ addMedication(...) : Medication&lt;/div&gt;&lt;div&gt;+ getInventory() : List&amp;lt;Medication&amp;gt;&lt;/div&gt;&lt;div&gt;+ getLowStockMedication() : List&amp;lt;Medication&amp;gt;&lt;/div&gt;&lt;div&gt;+ addStock(id, quantity) : Medication&lt;/div&gt;&lt;div&gt;+ getPendingPrescriptions() : List&amp;lt;Prescription&amp;gt;&lt;/div&gt;&lt;div&gt;+ dispensePrescription(id, quantity) : DispenseRecord&lt;/div&gt;&lt;div&gt;+ rejectPrescription(id, quantity) : DispenseRecord&lt;/div&gt;&lt;div&gt;+ getDispenseHistory() : List&amp;lt;DispenseRecord&amp;gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="207" width="500" y="123" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-pharmacy" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="ProxyPharmacyService" vertex="1">
+                    <mxGeometry height="230" width="460" x="1220" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-pharmacy-fields" parent="M4-proxy-pharmacy" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- delegate : IPharmacyService" vertex="1">
+                    <mxGeometry height="42" width="460" y="30" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-pharmacy-div" parent="M4-proxy-pharmacy" style="line;strokeWidth=1;fillColor=#ffe6cc;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="460" y="72" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-pharmacy-methods" parent="M4-proxy-pharmacy" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ ProxyPharmacyService(delegate)&lt;/div&gt;&lt;div&gt;- requirePharmacyRole() : void&lt;/div&gt;&lt;div&gt;+ implements IPharmacyService&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="157" width="460" y="73" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-billing" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#fff2cc;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#d6b656;" value="&lt;div&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;IBillingService&lt;/b&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="240" width="460" x="1740" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-billing-body" parent="M4-iface-billing" style="text;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ createInvoice(consultationId) : Invoice&lt;/div&gt;&lt;div&gt;+ recordPayment(...) : Payment&lt;/div&gt;&lt;div&gt;+ addExtraServiceCharge(...) : Invoice&lt;/div&gt;&lt;div&gt;+ applyDiscount(...) : Invoice&lt;/div&gt;&lt;div&gt;+ findById(invoiceId) : Invoice&lt;/div&gt;&lt;div&gt;+ findByPatient(patientId) : List&amp;lt;Invoice&amp;gt;&lt;/div&gt;&lt;div&gt;+ getAllInvoices() : List&amp;lt;Invoice&amp;gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="200" width="460" y="40" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-billing" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="BillingService" vertex="1">
+                    <mxGeometry height="360" width="500" x="2260" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-billing-fields" parent="M4-svc-billing" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- invoiceRepository : Repository&amp;lt;Invoice, String&amp;gt;&lt;/div&gt;&lt;div&gt;- recordRepository : Repository&amp;lt;MedicalRecord, String&amp;gt;&lt;/div&gt;&lt;div&gt;- prescriptionRepository : Repository&amp;lt;Prescription, String&amp;gt;&lt;/div&gt;&lt;div&gt;- medicationRepository : Repository&amp;lt;Medication, String&amp;gt;&lt;/div&gt;&lt;div&gt;- dispenseRepository : Repository&amp;lt;DispenseRecord, String&amp;gt;&lt;/div&gt;&lt;div&gt;- doctorService : IDoctorService&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="132" width="500" y="30" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-billing-div" parent="M4-svc-billing" style="line;strokeWidth=1;fillColor=#ffe6cc;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="500" y="162" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-svc-billing-methods" parent="M4-svc-billing" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow:hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ createInvoice(...) : Invoice&lt;/div&gt;&lt;div&gt;+ recordPayment(...) : Payment&lt;/div&gt;&lt;div&gt;+ addExtraServiceCharge(...) : Invoice&lt;/div&gt;&lt;div&gt;+ applyDiscount(...) : Invoice&lt;/div&gt;&lt;div&gt;+ findById(id) : Invoice&lt;/div&gt;&lt;div&gt;+ findByPatient(id) : List&amp;lt;Invoice&amp;gt;&lt;/div&gt;&lt;div&gt;+ getAllInvoices() : List&amp;lt;Invoice&amp;gt;&lt;/div&gt;&lt;div&gt;+ onConsultationCompleted(...) : void&lt;/div&gt;&lt;div&gt;+ updateMedicationCharge(...) : void&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="197" width="500" y="163" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-billing" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="ProxyBillingService" vertex="1">
+                    <mxGeometry height="230" width="470" x="2820" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-billing-fields" parent="M4-proxy-billing" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- delegate : IBillingService" vertex="1">
+                    <mxGeometry height="42" width="470" y="30" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-billing-div" parent="M4-proxy-billing" style="line;strokeWidth=1;fillColor=#ffe6cc;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="470" y="72" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-proxy-billing-methods" parent="M4-proxy-billing" style="text;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ ProxyBillingService(delegate)&lt;/div&gt;&lt;div&gt;- requireBillingRole() : void&lt;/div&gt;&lt;div&gt;+ implements IBillingService&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="157" width="470" y="73" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-med-charge" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#fff2cc;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#d6b656;" value="&lt;div&gt;&amp;lt;&amp;lt;interface&amp;gt;&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;MedicationChargeHandler&lt;/b&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="100" width="440" x="3350" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-med-charge-body" parent="M4-iface-med-charge" style="text;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ updateMedicationCharge(record, medication) : void" vertex="1">
+                    <mxGeometry height="60" width="440" y="40" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-enum-dispense-status" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#f5f5f5;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#666666;fontColor=#333333;" value="&lt;div&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;DispenseStatus&lt;/b&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="160" width="370" x="3840" y="2000" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-enum-dispense-status-body" parent="M4-enum-dispense-status" style="text;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#333333;" value="&lt;div&gt;PENDING&lt;/div&gt;&lt;div&gt;PARTIALLY_FULFILLED&lt;/div&gt;&lt;div&gt;FULFILLED&lt;/div&gt;&lt;div&gt;REJECTED&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="120" width="370" y="40" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-medication" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Medication" vertex="1">
+                    <mxGeometry height="220" width="400" x="160" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-medication-fields" parent="M4-model-medication" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- medicationId : String&lt;/div&gt;&lt;div&gt;- name : String&lt;/div&gt;&lt;div&gt;- unitPrice : BigDecimal&lt;/div&gt;&lt;div&gt;- stockQuantity : int&lt;/div&gt;&lt;div&gt;- reorderThreshold : int&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="82" width="400" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-medication-div" parent="M4-model-medication" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="400" y="108" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-medication-methods" parent="M4-model-medication" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ isLowStock() : boolean&lt;/div&gt;&lt;div&gt;+ addStock(quantity) : void&lt;/div&gt;&lt;div&gt;+ dispense(quantity) : void&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="111" width="400" y="109" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-dispense" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="DispenseRecord" vertex="1">
+                    <mxGeometry height="280" width="460" x="620" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-dispense-fields" parent="M4-model-dispense" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- dispenseId : String&lt;/div&gt;&lt;div&gt;- prescriptionId : String&lt;/div&gt;&lt;div&gt;- medicationId : String&lt;/div&gt;&lt;div&gt;- requestedQuantity : int&lt;/div&gt;&lt;div&gt;- dispensedQuantity : int&lt;/div&gt;&lt;div&gt;- status : DispenseStatus&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="101" width="460" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-dispense-div" parent="M4-model-dispense" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="460" y="127" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-dispense-methods" parent="M4-model-dispense" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ getRemainingQuantity() : int&lt;/div&gt;&lt;div&gt;+ recordDispensing(quantity) : void&lt;/div&gt;&lt;div&gt;+ reject() : void&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="152" width="460" y="128" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-invoice" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Invoice" vertex="1">
+                    <mxGeometry height="300" width="500" x="1130" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-invoice-fields" parent="M4-model-invoice" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- invoiceId : String&lt;/div&gt;&lt;div&gt;- patientId : String&lt;/div&gt;&lt;div&gt;- consultationId : String&lt;/div&gt;&lt;div&gt;- charges : List&amp;lt;Charge&amp;gt;&lt;/div&gt;&lt;div&gt;- payments : List&amp;lt;Payment&amp;gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="82" width="500" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-invoice-div" parent="M4-model-invoice" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="500" y="108" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-invoice-methods" parent="M4-model-invoice" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ getTotal() : BigDecimal&lt;/div&gt;&lt;div&gt;+ getBalance() : BigDecimal&lt;/div&gt;&lt;div&gt;+ getPaymentStatus() : PaymentStatus&lt;/div&gt;&lt;div&gt;+ addCharge(id, charge) : void&lt;/div&gt;&lt;div&gt;+ applyDiscount(...) : void&lt;/div&gt;&lt;div&gt;+ recordPayment(payment) : void&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="191" width="500" y="109" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-payment" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Payment" vertex="1">
+                    <mxGeometry height="200" width="400" x="1680" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-payment-fields" parent="M4-model-payment" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- paymentId : String&lt;/div&gt;&lt;div&gt;- amount : BigDecimal&lt;/div&gt;&lt;div&gt;- paidAt : LocalDateTime&lt;/div&gt;&lt;div&gt;- method : String&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="66" width="400" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-payment-div" parent="M4-model-payment" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="400" y="92" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-payment-methods" parent="M4-model-payment" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ getAmount() : BigDecimal" vertex="1">
+                    <mxGeometry height="81" width="400" y="93" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-charge" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#fff2cc;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#d6b656;" value="&lt;div&gt;&amp;lt;&amp;lt;interface&amp;gt;&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Charge&lt;/b&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="150" width="350" x="2130" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-iface-charge-body" parent="M4-iface-charge" style="text;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ getDescription() : String&lt;/div&gt;&lt;div&gt;+ getAmount() : BigDecimal&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="110" width="350" y="40" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-base-charge" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="BaseCharge" vertex="1">
+                    <mxGeometry height="190" width="350" x="2530" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-base-charge-fields" parent="M4-model-base-charge" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- description : String&lt;/div&gt;&lt;div&gt;- amount : BigDecimal&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="50" width="350" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-base-charge-div" parent="M4-model-base-charge" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="350" y="76" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-base-charge-methods" parent="M4-model-base-charge" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ getAmount() : BigDecimal" vertex="1">
+                    <mxGeometry height="113" width="350" y="77" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-charge-decorator" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=2;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;i&gt;&lt;b&gt;ChargeDecorator&lt;/b&gt;&lt;/i&gt;" vertex="1">
+                    <mxGeometry height="200" width="380" x="2930" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-charge-decorator-fields" parent="M4-model-charge-decorator" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# component : Charge" vertex="1">
+                    <mxGeometry height="50" width="380" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-charge-decorator-div" parent="M4-model-charge-decorator" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="380" y="76" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-charge-decorator-methods" parent="M4-model-charge-decorator" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ getDescription() : String&lt;/div&gt;&lt;div&gt;+ getAmount() : BigDecimal&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="123" width="380" y="77" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-discount" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="DiscountDecorator" vertex="1">
+                    <mxGeometry height="180" width="390" x="3350" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-discount-fields" parent="M4-model-discount" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- discount : BigDecimal" vertex="1">
+                    <mxGeometry height="45" width="390" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-discount-div" parent="M4-model-discount" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="390" y="71" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-discount-methods" parent="M4-model-discount" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ getAmount() : BigDecimal" vertex="1">
+                    <mxGeometry height="108" width="390" y="72" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-extra-charge" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="ExtraServiceDecorator" vertex="1">
+                    <mxGeometry height="180" width="420" x="3770" y="2410" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-extra-charge-fields" parent="M4-model-extra-charge" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- service : String&lt;/div&gt;&lt;div&gt;- amount : BigDecimal&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="50" width="420" y="26" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-extra-charge-div" parent="M4-model-extra-charge" style="line;strokeWidth=1;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="1" width="420" y="76" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-model-extra-charge-methods" parent="M4-model-extra-charge" style="text;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ getAmount() : BigDecimal" vertex="1">
+                    <mxGeometry height="103" width="420" y="77" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-pharmacy-impl" edge="1" parent="1" source="M4-svc-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-pharmacy">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-proxy-pharmacy-impl" edge="1" parent="1" source="M4-proxy-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-pharmacy">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-pharmacy-handoff" edge="1" parent="1" source="M4-svc-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M3-handler-rx">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-billing-impl" edge="1" parent="1" source="M4-svc-billing" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-billing">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-proxy-billing-impl" edge="1" parent="1" source="M4-proxy-billing" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-billing">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-billing-observer" edge="1" parent="1" source="M4-svc-billing" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M3-obs-consult">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-billing-med-charge" edge="1" parent="1" source="M4-svc-billing" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-med-charge">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-pharmacy-med-charge" edge="1" parent="1" source="M4-svc-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M4-iface-med-charge">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-pharmacy-medication" edge="1" parent="1" source="M4-svc-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M4-model-medication">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-pharmacy-dispense" edge="1" parent="1" source="M4-svc-pharmacy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M4-model-dispense">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-dispense-status" edge="1" parent="1" source="M4-model-dispense" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-enum-dispense-status">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-dispense-medication" edge="1" parent="1" source="M4-model-dispense" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M4-model-medication">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-dispense-prescription" edge="1" parent="1" source="M4-model-dispense" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M3-model-prescription">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-billing-invoice" edge="1" parent="1" source="M4-svc-billing" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" target="M4-model-invoice">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-invoice-payment-status" edge="1" parent="1" source="M4-model-invoice" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="2WXB8lisuUixMg3LFQ_T-10">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-invoice-payment" edge="1" parent="1" source="M4-model-invoice" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=diamond;startFill=1;endArrow=none;" target="M4-model-payment">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-invoice-charge" edge="1" parent="1" source="M4-model-invoice" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=diamond;startFill=1;endArrow=none;" target="M4-iface-charge">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-base-charge-impl" edge="1" parent="1" source="M4-model-base-charge" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-charge">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-decorator-impl" edge="1" parent="1" source="M4-model-charge-decorator" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;endFill=0;" target="M4-iface-charge">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-discount-inherits" edge="1" parent="1" source="M4-model-discount" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;" target="M4-model-charge-decorator">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="M4-edge-extra-inherits" edge="1" parent="1" source="M4-model-extra-charge" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;" target="M4-model-charge-decorator">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
                 <mxCell id="FYQyYcH48I777PafurtM-1" edge="1" parent="1" source="O8BHqtcPa3sqCoQf7y4u-72" style="edgeStyle=none;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;endArrow=open;endFill=0;dashed=1;" target="O8BHqtcPa3sqCoQf7y4u-22">
                     <mxGeometry relative="1" as="geometry" />
                 </mxCell>
