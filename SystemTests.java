@@ -21,7 +21,7 @@ public class SystemTests {
     private static int failed = 0;
 
     public static void main(String[] args) {
-        System.out.println("=== CareFlow Smart Hospital System — Full Test Suite (61 Cases) ===\n");
+        System.out.println("=== CareFlow Smart Hospital System - Full Test Suite (61 Cases) ===\n");
 
         AppContext ctx = new AppContext();
 
