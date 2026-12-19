@@ -106,6 +106,13 @@ public class ConsultationService {
             throw new ValidationException("Diagnosis is required to complete a consultation.");
         }
 
+        boolean hasMedication = !Validator.isEmpty(medicationName);
+        if (hasMedication && (Validator.isEmpty(dosage)
+                || Validator.isEmpty(frequency)
+                || Validator.isEmpty(duration))) {
+            throw new ValidationException("Dosage, frequency, and duration are required when prescribing medication.");
+        }
+
         LocalDateTime now = LocalDateTime.now();
         String recordId = IdGenerator.generateNextIDFromEntities("MR", recordRepository.findAll());
 
@@ -124,14 +131,9 @@ public class ConsultationService {
             notes,
             requestedTests
         );
-        recordRepository.save(record);
 
         Prescription prescription = null;
-        boolean hasMedication = !Validator.isEmpty(medicationName);
         if (hasMedication) {
-            if (Validator.isEmpty(dosage) || Validator.isEmpty(frequency) || Validator.isEmpty(duration)) {
-                throw new ValidationException("Dosage, frequency, and duration are required when prescribing medication.");
-            }
             String rxId = IdGenerator.generateNextIDFromEntities("RX", prescriptionRepository.findAll());
             prescription = new Prescription(
                 rxId,
@@ -145,6 +147,10 @@ public class ConsultationService {
                 instructions,
                 now
             );
+        }
+
+        recordRepository.save(record);
+        if (prescription != null) {
             prescriptionRepository.save(prescription);
         }
 
@@ -184,7 +190,8 @@ public class ConsultationService {
             return prescription;
         }
     }
+
     public List<MedicalRecord> getAllRecords() {
-            return recordRepository.findAll();
-        }
+        return recordRepository.findAll();
+    }
 }
