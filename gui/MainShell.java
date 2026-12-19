@@ -125,7 +125,7 @@ public class MainShell extends javax.swing.JFrame {
 
             case DOCTOR:
                 addNavButton("Queue & Consultations", this::openClinicalFlow);
-                addNavButton("My Schedule", () -> showScreen(new JPanel(), "My Schedule"));
+                addNavButton("My Schedule", () -> showScreen(new WeeklySchedulePanel(context, loggedInUser.getId()), "My Schedule"));
                 break;
 
             case PHARMACIST:
