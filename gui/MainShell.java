@@ -136,7 +136,7 @@ public class MainShell extends javax.swing.JFrame {
             case ACCOUNTANT:
                 addNavButton("Billing", () -> showScreen(
                         new PharmacyBillingPanel(context, loggedInUser), "Billing"));
-                addNavButton("Financial Reports", () -> showScreen(new JPanel(), "Financial Reports"));
+                addNavButton("Financial Reports", () -> showScreen(new ReportsScreen(context, loggedInUser), "Financial Reports"));
                 break;
         }
 
