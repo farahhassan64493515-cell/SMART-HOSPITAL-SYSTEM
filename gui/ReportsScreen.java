@@ -22,7 +22,10 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.Department;
 import model.Doctor;
+import model.Invoice;
 import model.MedicalRecord;
+import model.Medication;
+import model.PaymentStatus;
 import model.User;
 
 public class ReportsScreen extends JPanel {
@@ -300,16 +303,48 @@ public class ReportsScreen extends JPanel {
                     tableModel.setColumnIdentifiers(new String[]{
                         "ID", "Medication", "Stock", "Reorder Level", "Unit Price", "Status"
                     });
-                    // TODO: Add Pharmacy/InventoryService logic here
-                    
+                    List<Medication> lowStock = context.getPharmacyService().getLowStockMedication();
+                    for (Medication medication : lowStock) {
+                        total++;
+                        if (medication.getStockQuantity() == 0) {
+                            inactive++;
+                        } else {
+                            active++;
+                        }
+                        tableModel.addRow(new Object[]{
+                            medication.getId(),
+                            medication.getName(),
+                            medication.getStockQuantity(),
+                            medication.getReorderThreshold(),
+                            medication.getUnitPrice(),
+                            medication.getStockQuantity() == 0 ? "Out of Stock" : "Low Stock"
+                        });
+                    }
                     break;
 
                 case "Revenue Report":
                     tableModel.setColumnIdentifiers(new String[]{
                         "Invoice ID", "Patient", "Date", "Total", "Paid", "Remaining", "Status"
                     });
-                    // TODO: Add Billing/InvoiceService logic here
-                    
+                    List<Invoice> invoices = context.getBillingService().getAllInvoices();
+                    for (Invoice invoice : invoices) {
+                        total++;
+                        PaymentStatus status = invoice.getPaymentStatus();
+                        if (status == PaymentStatus.PAID) {
+                            active++;
+                        } else {
+                            inactive++;
+                        }
+                        tableModel.addRow(new Object[]{
+                            invoice.getId(),
+                            FrontDeskStats.patientName(context, invoice.getPatientId()),
+                            invoice.getCreatedAt() != null ? invoice.getCreatedAt().toLocalDate() : "-",
+                            invoice.getTotal(),
+                            invoice.getAmountPaid(),
+                            invoice.getBalance(),
+                            status
+                        });
+                    }
                     break;
 
             }
