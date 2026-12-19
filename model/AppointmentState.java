@@ -8,6 +8,7 @@ import java.io.Serializable;
 //By default, every transition is not allowed. Each state class overrides
 //only the transitions that are valid from that state.
 //Extends Serializable so an Appointment (which holds a state) can be saved by FileRepository.
+//rejects any unallowed transitions
 public interface AppointmentState extends Serializable {
 
     AppointmentStatus getStatus();
